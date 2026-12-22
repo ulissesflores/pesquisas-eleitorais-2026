@@ -31,7 +31,6 @@ jobs:
           path: resultados/
   lint:
     runs-on: ubuntu-latest
-    continue-on-error: true  # o selo cobre o código; lint não reescreve arquivo selado
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
