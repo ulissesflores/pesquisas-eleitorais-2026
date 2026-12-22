@@ -28,7 +28,8 @@ Saída esperada nas últimas linhas: `[ok] test_numeros_publicados.py::test_dete
   `pesquisas-eleitorais-2026`) e rode `codigo/confere_tse.py`; registros e datas de 23/10 devem bater, ainda que o
   arquivo novo tenha mais registros.
 - Base 2012-2022: clone https://github.com/pindograma/ranking_de_institutos e compare `data/` com
-  `dados/externo/pindograma_ranking_de_institutos/data/`.
+  `dados/externo/pindograma_ranking_de_institutos/data/`. Há uma diferença esperada: a cópia não tem a coluna `hirer` de
+  `polls/late_polls_2012_2014_2016_2018.csv` (`docs/privacy-removals.md` diz como conferir).
 
 ## O que não pode ser re-rodado
 

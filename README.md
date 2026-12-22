@@ -144,7 +144,7 @@ One SHA-256 chain seals the code, the tests, the declared input data, the result
 
 ```text
 codigo/        scripts (order in run_all.py)
-dados/         rounds and series (source URLs in the collected polls); externo/ = TSE and Pindograma, unchanged
+dados/         rounds and series (source URLs in the collected polls); externo/ = TSE and Pindograma, unchanged except one column removed for privacy (docs/privacy-removals.md)
 resultados/    JSON/CSV outputs
 artigo/        technical version (artigo-v1.md, built from artigo-v1.src.md)
 site/          source of the site article and generated material (MDX, chart datasets, cover)
