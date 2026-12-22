@@ -9,6 +9,7 @@
 ![python](https://img.shields.io/badge/python-3.11%2B-blue)
 ![tests](https://img.shields.io/badge/tests-10_passing-brightgreen)
 ![reproducible](https://img.shields.io/badge/reproducible-SHA--256_chain-success)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
 
 </div>
 
@@ -44,6 +45,7 @@ Artigo: https://ulissesflores.com/artigos/pesquisas-eleitorais-2026 · versão t
 ## Quick start
 
 ```bash
+git clone https://github.com/ulissesflores/pesquisas-eleitorais-2026.git && cd pesquisas-eleitorais-2026
 python3 -I run_all.py
 ```
 
