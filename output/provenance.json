@@ -1,5 +1,5 @@
 {
- "chain_hash": "15194321210777f011d47eaee0037f4befd8d1d3c6faf1e77bc3088c2c0f5bb4",
+ "chain_hash": "11c87c99d4725fc107ec646edde86eb9dcd46b3f0636d1b0b4a7ba2c135eff5b",
  "n_arquivos": 52,
  "arquivos": [
   {
@@ -72,7 +72,7 @@
   },
   {
    "arquivo": "dados/externo/pindograma_ranking_de_institutos/data/polls/late_polls_2012_2014_2016_2018.csv",
-   "sha256": "8f7a48949827c0ffd575e6481256d5bdb625a32c13758421b9cee642ae6c31b0"
+   "sha256": "dce516b2c8dc1ca5953722cafae55d8a99ddb8b978fdfe7b8a0d63667ea00e23"
   },
   {
    "arquivo": "dados/externo/pindograma_ranking_de_institutos/data/polls/late_polls_2020.csv",

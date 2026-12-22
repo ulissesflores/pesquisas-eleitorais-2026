@@ -1,6 +1,6 @@
 # Hash chain
 
-chain_hash: `15194321210777f011d47eaee0037f4befd8d1d3c6faf1e77bc3088c2c0f5bb4` (52 arquivos)
+chain_hash: `11c87c99d4725fc107ec646edde86eb9dcd46b3f0636d1b0b4a7ba2c135eff5b` (52 arquivos)
 
 | Arquivo | SHA-256 |
 | --- | --- |
@@ -21,7 +21,7 @@ chain_hash: `15194321210777f011d47eaee0037f4befd8d1d3c6faf1e77bc3088c2c0f5bb4` (
 | `codigo/vies.py` | `f7b1dba4fbf5d0a4e7d4c70f8ef7144a224567b81140d6377103c6d46b6c7b68` |
 | `dados/externo/pindograma_ranking_de_institutos/data/empresas_multiplos_cnpjs.csv` | `0a6e9965454198ea2c29dd97738ef0617e61c35ea468bd4131259565e020d807` |
 | `dados/externo/pindograma_ranking_de_institutos/data/nomes_empresas.csv` | `dfe4fbb204b6f2f900ae22621ee89a832cf942c306a20fa8d6337707a64aa152` |
-| `dados/externo/pindograma_ranking_de_institutos/data/polls/late_polls_2012_2014_2016_2018.csv` | `8f7a48949827c0ffd575e6481256d5bdb625a32c13758421b9cee642ae6c31b0` |
+| `dados/externo/pindograma_ranking_de_institutos/data/polls/late_polls_2012_2014_2016_2018.csv` | `dce516b2c8dc1ca5953722cafae55d8a99ddb8b978fdfe7b8a0d63667ea00e23` |
 | `dados/externo/pindograma_ranking_de_institutos/data/polls/late_polls_2020.csv` | `dc68063119e40e97a62b00e5b700b7789c8e41351463932170f333c108541297` |
 | `dados/externo/pindograma_ranking_de_institutos/data/polls/late_polls_2022.csv` | `acb4bb445edb0a42a6733b414a68b144e563b289e0f6973af4ddf3d6bf2e55ed` |
 | `dados/externo/pindograma_ranking_de_institutos/data/reg_abep.csv` | `4421d0652cf2b9de8e38d3045758073cdf0d627dada884f128f8d4bdb05d0472` |

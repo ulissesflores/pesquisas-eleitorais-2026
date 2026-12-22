@@ -10,7 +10,9 @@ Licenças (ver LICENSES/):
 - Marca do Codex Hash Research Laboratory (assets/brand/lab-lockup-light.png, arquivo original do laboratório, e
   assets/brand/lab-lockup-dark.png, derivado dele por assets/brand/make_brand.py --lockup): todos os direitos
   reservados; fora das licenças acima.
-- dados/externo/pindograma_*: dados e código do Pindograma, GPL-3.0, redistribuídos sem alteração.
+- dados/externo/pindograma_*: dados e código do Pindograma, GPL-3.0, redistribuídos sem alteração, exceto a coluna de texto
+  livre `hirer` retirada de data/polls/late_polls_2012_2014_2016_2018.csv por privacidade (docs/privacy-removals.md); a
+  cópia difere da fonte nesse arquivo.
 - dados/externo/tse/*.zip: dados abertos do Tribunal Superior Eleitoral (https://dadosabertos.tse.jus.br),
   redistribuídos sem alteração (cópia de 23/10/2026, arquivo gerado às 05:46).
 - dados/*.csv: compilação do autor a partir de fontes públicas citadas linha a linha (coluna url).

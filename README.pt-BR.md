@@ -145,7 +145,7 @@ Uma cadeia SHA-256 sela o código, os testes, os dados de entrada declarados, os
 
 ```text
 codigo/        scripts (ordem em run_all.py)
-dados/         rodadas e séries (URLs de fonte nas pesquisas coletadas); externo/ = TSE e Pindograma, sem alteração
+dados/         rodadas e séries (URLs de fonte nas pesquisas coletadas); externo/ = TSE e Pindograma, sem alteração exceto uma coluna retirada por privacidade (docs/privacy-removals.md)
 resultados/    saídas JSON/CSV
 artigo/        versão técnica (artigo-v1.md, montada de artigo-v1.src.md)
 site/          fonte do artigo do site e material gerado (MDX, datasets dos gráficos, capa)

@@ -109,6 +109,8 @@ Todos em `dados/externo/` (somente leitura como dado; nada executado).
 | `pindograma_ranking_de_institutos/` | https://github.com/pindograma/ranking_de_institutos (commit c04d197c, 23/09/2024) | `data/polls/late_polls_*` (2012-2018, 2020, 2022; pesquisas finais com resultado por candidato), `data/resultados/*` (TSE 2020 e 2022), `nomes_empresas.csv`, `empresas_multiplos_cnpjs.csv`, `pollster_ratings.Rmd` | código GPL-3.0; dados ODbL 1.0 (README do repo `pesquisas`) |
 | `pindograma_site_ranking/` | https://github.com/pindograma/pindograma.github.io (assets/ranking_data*.js, ranking.html) | tabelas do ranking publicado em 4 versões; `ranking_2024-09-24.csv` derivado do JS vigente | idem |
 
+Diferença da fonte: em `data/polls/late_polls_2012_2014_2016_2018.csv` a coluna `hirer` (texto livre do contratante) foi retirada por privacidade; nenhum código deste repositório a lê. Veja `docs/privacy-removals.md`; a original está na fonte acima.
+
 Não baixado por tamanho/risco: repo `pesquisas` (data/manual-data, dezenas de MB; só necessário para refazer o banco) e `materias` (replicações de matérias). Observação: o dataset termina em 2022; não há 2024.
 
 ## 4. Linhagens e renomes (com fonte)
