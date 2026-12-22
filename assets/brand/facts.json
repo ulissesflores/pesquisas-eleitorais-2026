@@ -1,0 +1,39 @@
+{
+  "median": 51.0,
+  "median_all_rounds": 51.105556,
+  "n_rounds": 38,
+  "n_pollsters": 17,
+  "p_central": 0.7712,
+  "p_min": 0.5508,
+  "p_max": 0.7923,
+  "years": [
+    2002,
+    2006,
+    2010,
+    2014,
+    2018,
+    2022
+  ],
+  "first_round_error": [
+    -1.7825,
+    -6.74,
+    -1.8225,
+    -7.176,
+    -5.71,
+    -3.293846
+  ],
+  "runoff_error": [
+    -2.505,
+    -0.903333,
+    -0.41,
+    1.085,
+    0.96875,
+    -0.038462
+  ],
+  "first_round_underestimated": 6,
+  "rms_runoff": 1.250088,
+  "runoff_bias": -0.300507,
+  "runoff_bias_se": 0.542663,
+  "final_polls_2026": 12,
+  "final_polls_below_result": 12
+}
