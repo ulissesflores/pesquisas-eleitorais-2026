@@ -19,6 +19,7 @@
 ![בדיקות: 10](https://img.shields.io/badge/tests-10_passing-0f766e)
 ![ניתן לשחזור: שרשרת SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![נתונים שנאספו ב-2026-10-23](https://img.shields.io/badge/data%20collected-2026--10--23-c2410c)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
 
 </div>
 
