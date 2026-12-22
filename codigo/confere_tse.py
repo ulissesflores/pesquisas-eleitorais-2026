@@ -1,17 +1,16 @@
 """Confere cada rodada de dados/rodadas_2t.csv contra o dado aberto de registro do TSE.
 
 Fonte: https://cdn.tse.jus.br/estatistica/sead/odsele/pesquisa_eleitoral/pesquisa_eleitoral_2026.zip
-(e pesquisa_contratante_2026.zip), extraídos em dados/externo/tse/.
+(e pesquisa_contratante_2026.zip). O repositório traz cópias reduzidas em dados/externo/tse/ (só as colunas lidas aqui,
+com CPF, RG, telefone e e-mail trocados por "[removed]"), geradas por codigo/reduz_tse.py a partir dos zips oficiais.
 Checa: registro existe, cargo Presidente, empresa, datas de campo, n, e se a data de
 divulgação permitida (DT_DIVULGACAO) já passou na data de corte.
 
 Uso: python3 -I codigo/confere_tse.py [AAAA-MM-DD de corte, padrão 2026-10-23]
 """
 import csv
-import io
 import re
 import sys
-import zipfile
 from datetime import date
 from pathlib import Path
 
@@ -20,15 +19,15 @@ TSE = RAIZ / "dados/externo/tse"
 CORTE = date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1 else date(2026, 10, 23)
 
 
-def ler_tse(arquivo_zip, membro):
-    """Lê um CSV do TSE (latin-1, separador ;) direto do zip oficial, sem extrair."""
-    with zipfile.ZipFile(TSE / arquivo_zip) as z, z.open(membro) as fh:
-        return list(csv.DictReader(io.TextIOWrapper(fh, encoding="latin-1"), delimiter=";"))
+def ler_tse(arquivo):
+    """Lê uma cópia reduzida do CSV do TSE (UTF-8, separador ;) de dados/externo/tse/."""
+    with open(TSE / arquivo, encoding="utf-8", newline="") as fh:
+        return list(csv.DictReader(fh, delimiter=";"))
 
 
-reg = {r["NR_PROTOCOLO_REGISTRO"]: r for r in ler_tse("pesquisa_eleitoral_2026.zip", "pesquisa_eleitoral_2026_BRASIL.csv")}
+reg = {r["NR_PROTOCOLO_REGISTRO"]: r for r in ler_tse("pesquisa_eleitoral_2026_BRASIL.reduzido.csv")}
 contr = {}
-for r in ler_tse("pesquisa_contratante_2026.zip", "pesquisa_contratante_2026_BRASIL.csv"):
+for r in ler_tse("pesquisa_contratante_2026_BRASIL.reduzido.csv"):
     nome = r.get("NM_CONTRATANTE", "").strip()
     if nome and nome not in contr.setdefault(r["NR_PROTOCOLO_REGISTRO"], []):
         contr[r["NR_PROTOCOLO_REGISTRO"]].append(nome)

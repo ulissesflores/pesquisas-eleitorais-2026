@@ -178,7 +178,7 @@ python3 -I make_provenance.py --verify
 
 ```text
 codigo/        סקריפטים; הסדר מוגדר בקובץ run_all.py
-dados/         סבבים וסדרות (כתובות מקור בסקרים שנאספו); externo/ = TSE ו-Pindograma, ללא שינוי מלבד עמודה אחת שהוסרה מטעמי פרטיות (docs/privacy-removals.md)
+dados/         סבבים וסדרות (כתובות מקור בסקרים שנאספו); externo/ = עותקים מצומצמים של TSE (נבנים מחדש ב-codigo/reduz_tse.py) ו-Pindograma, ללא שינוי מלבד עמודה אחת שהוסרה; שניהם שונים ממקורם מטעמי פרטיות (docs/privacy-removals.md)
 resultados/    פלטי JSON/CSV
 artigo/        הגרסה הטכנית artigo-v1.md, נבנית מ-artigo-v1.src.md
 site/          מקור מאמר האתר וחומר שנוצר (MDX, מערכי נתונים לתרשימים, תמונת שער)
