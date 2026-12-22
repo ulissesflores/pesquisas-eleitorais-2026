@@ -1,6 +1,6 @@
 # Hash chain
 
-chain_hash: `11c87c99d4725fc107ec646edde86eb9dcd46b3f0636d1b0b4a7ba2c135eff5b` (52 arquivos)
+chain_hash: `7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e` (54 arquivos)
 
 | Arquivo | SHA-256 |
 | --- | --- |
@@ -8,11 +8,12 @@ chain_hash: `11c87c99d4725fc107ec646edde86eb9dcd46b3f0636d1b0b4a7ba2c135eff5b` (
 | `codigo/acuracia_1t_2026.py` | `e291858ea3f3601720e4023d85151e895a9611a6ec7ea60a455b04dfd7902adf` |
 | `codigo/calibra_sigma.py` | `307c1e760005ae7ff6f1b2e3a247ab752a3ebccff3c80686238f30b9c0db977f` |
 | `codigo/capa.py` | `88cf4e7958df19d84fecab4b4a5b277d9a13a313cc72cb62fb2ab7e6b7530a01` |
-| `codigo/confere_tse.py` | `624dc77b20c079c093d90a058d4db1bad7583f7a5b951035f8458b10476b62b5` |
+| `codigo/confere_tse.py` | `be59f491b00f70c2b5bd4d1fcfc61d7ed174ae53be6be7a597bba1b51b3a0db4` |
 | `codigo/modelo_2t.py` | `bccf006bb071e16f108ff988dd0e7cab3f07e903d592b144f11a4efb92b9f51d` |
 | `codigo/probabilidade.py` | `0b08484ad1cd90a36453321873ce56fcdb852eb3d51baee181c9e823a2dede31` |
 | `codigo/ranking.py` | `96dce155b6b6e3a33b6e187552a6a71da2287021b3622d5e44be73b453ad0fc4` |
 | `codigo/ranking_presidencial.py` | `6522e4b392fd64542b758ef9c672dd02ea53d4c09cb2232ac99d3ec0a21ca729` |
+| `codigo/reduz_tse.py` | `b645dc33a26768ce819abe73ed4cebe59cc2f741f35c6185ab264528cbee6629` |
 | `codigo/site_charts.py` | `17848340eb9620a5a3d950b084bc8650feec6af8d4b130429be4bc8831c4f706` |
 | `codigo/site_mdx.py` | `9dffe555251c2ecc90c2cd781171fec06d05c39984946ab488e26857cad6f12f` |
 | `codigo/tabelas.py` | `8f6088afa14b5c21a92b2abeca92be00f6d6490278ac85e926ffd244694c9657` |
@@ -31,8 +32,8 @@ chain_hash: `11c87c99d4725fc107ec646edde86eb9dcd46b3f0636d1b0b4a7ba2c135eff5b` (
 | `dados/externo/pindograma_ranking_de_institutos/data/resultados/resultados_2022.csv` | `0de4c90c04d8b7eefab69188366ab5a27f8de9a007b4c73ba98a4171efd64659` |
 | `dados/externo/pindograma_ranking_de_institutos/data/resultados/resultados_2t_2020.csv` | `4f21e9a8d3b0b486bb338f9da36372ef0e6fc640686d738de645c212e17a15a4` |
 | `dados/externo/pindograma_site_ranking/ranking_2024-09-24.csv` | `39fd72037e8aa25c3666b985c97eea6d29bb16edb8db1ef05596e4220c576d64` |
-| `dados/externo/tse/pesquisa_contratante_2026.zip` | `66909ed66bc7e6d8866c2bee10621783f0ba9e49deb8d3b56086578fb395b090` |
-| `dados/externo/tse/pesquisa_eleitoral_2026.zip` | `c16b230b14ec3919b45b496e1f9876933d5e2915e6a77249f013495a43291014` |
+| `dados/externo/tse/pesquisa_contratante_2026_BRASIL.reduzido.csv` | `e4f760e9384bec19fafd27102fb49e11f177e51db0c79726f15686380964484f` |
+| `dados/externo/tse/pesquisa_eleitoral_2026_BRASIL.reduzido.csv` | `ca21fe8dddf7c4315d258f1d780f7521b1fdabcc42764e7c3d4c49b53820e43b` |
 | `dados/historico_erros.csv` | `a3d72114afd581ebc7373ca35a049573771628721e9d6f7ef7a148e796dd3828` |
 | `dados/historico_pesquisas_candidatos.csv` | `fe8a00f480435b52e14a0b0334a5fc4a8f05bd3ac7fafe38316460119eea383c` |
 | `dados/historico_resultados_oficiais.csv` | `341fd11d491bade3ab0408d0b67a6b0d8a5a203aaa5f5fed2baff6220d7fe618` |
@@ -56,3 +57,4 @@ chain_hash: `11c87c99d4725fc107ec646edde86eb9dcd46b3f0636d1b0b4a7ba2c135eff5b` (
 | `site/material/index.pt-br.mdx` | `469857f6b9ea87f6375a29ad7fd57f5dbe272ddaf5a571b31b0be2a7493e8c0c` |
 | `site/material/pesquisas-2026.data.ts` | `562245b9ac64b9bf7ff62c820d3125c00908253bf86aba4386f7307bda749e80` |
 | `tests/test_numeros_publicados.py` | `420221369dced0e996371d0813c0415d4d1f469e163a70284efda471dfe40f26` |
+| `tests/test_reduz_tse.py` | `273c18b7c0931da80466c77ceec1f831c98ea6585e10ace53bddb9e716eb4d5d` |

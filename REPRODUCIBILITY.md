@@ -10,7 +10,7 @@
    biblioteca matemática de cada sistema operacional difere na última casa binária (medido: macOS x Linux do CI).
 2. **Evidência congelada, não re-rodável.** A coleta dos percentuais de cada pesquisa (reportagens e relatórios de
    institutos lidos em 23/10/2026) e o arquivo de registro do TSE daquele dia não podem ser refeitos: o TSE regenera
-   o arquivo diariamente e reportagens mudam. Por isso a cópia do zip do TSE fica em `dados/externo/tse/` e cada
+   o arquivo diariamente e reportagens mudam. Por isso a cópia reduzida do arquivo do TSE (sem dado pessoal, `docs/privacy-removals.md`) fica em `dados/externo/tse/` e cada
    linha de `dados/*.csv` traz a URL de onde o número saiu.
 
 ## Trilha 1, leve (segundos)
@@ -24,9 +24,7 @@ Saída esperada nas últimas linhas: `[ok] test_numeros_publicados.py::test_dete
 
 ## Trilha 2, conferência de fora
 
-- Registro das pesquisas: baixe `pesquisa_eleitoral_2026.zip` em https://dadosabertos.tse.jus.br (pacote
-  `pesquisas-eleitorais-2026`) e rode `codigo/confere_tse.py`; registros e datas de 23/10 devem bater, ainda que o
-  arquivo novo tenha mais registros.
+- Registro das pesquisas: baixe `pesquisa_eleitoral_2026.zip` e `pesquisa_contratante_2026.zip` em https://dadosabertos.tse.jus.br (pacote `pesquisas-eleitorais-2026`) e rode `python3 -I codigo/reduz_tse.py --eleitoral <zip> --contratante <zip>`: o script imprime o sha256 de cada zip e diz se é a cópia de 23/10/2026 (`c16b230b…1014` e `66909ed6…b090`); com essa cópia, os dois CSV reduzidos saem idênticos aos versionados. Depois rode `codigo/confere_tse.py`; registros e datas de 23/10 devem bater, ainda que o arquivo novo tenha mais registros.
 - Base 2012-2022: clone https://github.com/pindograma/ranking_de_institutos e compare `data/` com
   `dados/externo/pindograma_ranking_de_institutos/data/`. Há uma diferença esperada: a cópia não tem a coluna `hirer` de
   `polls/late_polls_2012_2014_2016_2018.csv` (`docs/privacy-removals.md` diz como conferir).

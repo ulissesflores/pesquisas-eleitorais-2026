@@ -1,6 +1,6 @@
 {
- "chain_hash": "11c87c99d4725fc107ec646edde86eb9dcd46b3f0636d1b0b4a7ba2c135eff5b",
- "n_arquivos": 52,
+ "chain_hash": "7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e",
+ "n_arquivos": 54,
  "arquivos": [
   {
    "arquivo": "artigo/artigo-v1.md",
@@ -20,7 +20,7 @@
   },
   {
    "arquivo": "codigo/confere_tse.py",
-   "sha256": "624dc77b20c079c093d90a058d4db1bad7583f7a5b951035f8458b10476b62b5"
+   "sha256": "be59f491b00f70c2b5bd4d1fcfc61d7ed174ae53be6be7a597bba1b51b3a0db4"
   },
   {
    "arquivo": "codigo/modelo_2t.py",
@@ -37,6 +37,10 @@
   {
    "arquivo": "codigo/ranking_presidencial.py",
    "sha256": "6522e4b392fd64542b758ef9c672dd02ea53d4c09cb2232ac99d3ec0a21ca729"
+  },
+  {
+   "arquivo": "codigo/reduz_tse.py",
+   "sha256": "b645dc33a26768ce819abe73ed4cebe59cc2f741f35c6185ab264528cbee6629"
   },
   {
    "arquivo": "codigo/site_charts.py",
@@ -111,12 +115,12 @@
    "sha256": "39fd72037e8aa25c3666b985c97eea6d29bb16edb8db1ef05596e4220c576d64"
   },
   {
-   "arquivo": "dados/externo/tse/pesquisa_contratante_2026.zip",
-   "sha256": "66909ed66bc7e6d8866c2bee10621783f0ba9e49deb8d3b56086578fb395b090"
+   "arquivo": "dados/externo/tse/pesquisa_contratante_2026_BRASIL.reduzido.csv",
+   "sha256": "e4f760e9384bec19fafd27102fb49e11f177e51db0c79726f15686380964484f"
   },
   {
-   "arquivo": "dados/externo/tse/pesquisa_eleitoral_2026.zip",
-   "sha256": "c16b230b14ec3919b45b496e1f9876933d5e2915e6a77249f013495a43291014"
+   "arquivo": "dados/externo/tse/pesquisa_eleitoral_2026_BRASIL.reduzido.csv",
+   "sha256": "ca21fe8dddf7c4315d258f1d780f7521b1fdabcc42764e7c3d4c49b53820e43b"
   },
   {
    "arquivo": "dados/historico_erros.csv",
@@ -209,6 +213,10 @@
   {
    "arquivo": "tests/test_numeros_publicados.py",
    "sha256": "420221369dced0e996371d0813c0415d4d1f469e163a70284efda471dfe40f26"
+  },
+  {
+   "arquivo": "tests/test_reduz_tse.py",
+   "sha256": "273c18b7c0931da80466c77ceec1f831c98ea6585e10ace53bddb9e716eb4d5d"
   }
  ]
 }

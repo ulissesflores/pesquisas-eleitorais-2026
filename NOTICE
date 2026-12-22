@@ -13,6 +13,5 @@ Licenças (ver LICENSES/):
 - dados/externo/pindograma_*: dados e código do Pindograma, GPL-3.0, redistribuídos sem alteração, exceto a coluna de texto
   livre `hirer` retirada de data/polls/late_polls_2012_2014_2016_2018.csv por privacidade (docs/privacy-removals.md); a
   cópia difere da fonte nesse arquivo.
-- dados/externo/tse/*.zip: dados abertos do Tribunal Superior Eleitoral (https://dadosabertos.tse.jus.br),
-  redistribuídos sem alteração (cópia de 23/10/2026, arquivo gerado às 05:46).
+- dados/externo/tse/*.csv: cópias reduzidas dos dados abertos do Tribunal Superior Eleitoral (https://dadosabertos.tse.jus.br; cópia de 23/10/2026), geradas por codigo/reduz_tse.py a partir dos arquivos oficiais: só as colunas que a análise lê, com CPF, RG, telefone e e-mail trocados por "[removed]". Diferem da fonte; os arquivos oficiais não são redistribuídos aqui (docs/privacy-removals.md).
 - dados/*.csv: compilação do autor a partir de fontes públicas citadas linha a linha (coluna url).

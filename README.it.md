@@ -145,7 +145,7 @@ Una catena SHA-256 sigilla il codice, i test, i dati di input dichiarati, i risu
 
 ```text
 codigo/        script (ordine in run_all.py)
-dados/         rilevazioni e serie (URL di fonte nei sondaggi raccolti); externo/ = TSE e Pindograma, senza modifiche tranne una colonna rimossa per privacy (docs/privacy-removals.md)
+dados/         rilevazioni e serie (URL di fonte nei sondaggi raccolti); externo/ = copie ridotte del TSE (rifatte da codigo/reduz_tse.py) e Pindograma, senza modifiche tranne una colonna rimossa; entrambi differiscono dalla fonte per privacy (docs/privacy-removals.md)
 resultados/    output JSON/CSV
 artigo/        versione tecnica (artigo-v1.md, costruita da artigo-v1.src.md)
 site/          sorgente dell'articolo del sito e materiale generato (MDX, dataset dei grafici, copertina)
