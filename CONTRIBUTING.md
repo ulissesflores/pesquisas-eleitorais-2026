@@ -27,7 +27,7 @@ ruff check .
 
 1. **Every published number is asserted by a test.** If a number changes, change the test and say why in the pull request.
 2. **Never edit a frozen file.** Frozen: `PREREGISTRATION.md`, `dados/`, `resultados/`, `artigo/artigo-v1.md`, `site/material/`, `codigo/`, `tests/`, `run_all.py`, `output/`. A correction goes in a dated erratum or a new version, never in place.
-3. **Check the seal before and after your change** with `python3 -I make_provenance.py --verify`. The files listed as frozen are under the seal; `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
+3. **Check the seal before and after your change** with `python3 -I make_provenance.py --verify`. Files under the seal: 52, recorded in `output/provenance.json`. Under the seal: `resultados/`, `artigo/artigo-v1.md`, `codigo/`, `tests/`, `run_all.py`. Frozen by this rule only, so a change there would not make the check fail: `PREREGISTRATION.md` (files sealed: 0 of 1), `dados/` (files sealed: 22 of 38), `site/material/` (files sealed: 2 of 5), `output/` (files sealed: 0 of 2); `.github/` and the community files are outside it; if a sealed file must change, say so in the pull request, because it needs a new seal and a new version.
 4. **No private data.** No personal paths, tokens or private e-mail addresses; the author's public metadata is the only exception.
 5. **Decisions go in an ADR** (`docs/adr/`), numbered and dated, never rewritten.
 
