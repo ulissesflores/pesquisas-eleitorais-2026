@@ -1,6 +1,6 @@
 # Hash chain
 
-chain_hash: `7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e` (54 arquivos)
+chain_hash: `2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d` (58 arquivos)
 
 | Arquivo | SHA-256 |
 | --- | --- |
@@ -10,6 +10,7 @@ chain_hash: `7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e` (
 | `codigo/capa.py` | `88cf4e7958df19d84fecab4b4a5b277d9a13a313cc72cb62fb2ab7e6b7530a01` |
 | `codigo/confere_tse.py` | `be59f491b00f70c2b5bd4d1fcfc61d7ed174ae53be6be7a597bba1b51b3a0db4` |
 | `codigo/modelo_2t.py` | `bccf006bb071e16f108ff988dd0e7cab3f07e903d592b144f11a4efb92b9f51d` |
+| `codigo/placar.py` | `2bf4cfa97b1a60eae1e6f7f313b1c6c563882dcf9b7317754ea09b7171229fdc` |
 | `codigo/probabilidade.py` | `0b08484ad1cd90a36453321873ce56fcdb852eb3d51baee181c9e823a2dede31` |
 | `codigo/ranking.py` | `96dce155b6b6e3a33b6e187552a6a71da2287021b3622d5e44be73b453ad0fc4` |
 | `codigo/ranking_presidencial.py` | `6522e4b392fd64542b758ef9c672dd02ea53d4c09cb2232ac99d3ec0a21ca729` |
@@ -37,6 +38,7 @@ chain_hash: `7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e` (
 | `dados/historico_erros.csv` | `a3d72114afd581ebc7373ca35a049573771628721e9d6f7ef7a148e796dd3828` |
 | `dados/historico_pesquisas_candidatos.csv` | `fe8a00f480435b52e14a0b0334a5fc4a8f05bd3ac7fafe38316460119eea383c` |
 | `dados/historico_resultados_oficiais.csv` | `341fd11d491bade3ab0408d0b67a6b0d8a5a203aaa5f5fed2baff6220d7fe618` |
+| `dados/resultado_2t_2026.json` | `ee51eac7745157d8ca57230c1eecb6fbc5efdb2de2eeb00d85ff6dd8cee7364a` |
 | `dados/rodadas_1t.csv` | `920f8cef76e62eb2dbb2550be22a5cd5cf68a1cc555f6eb54b1b5e252fda5fbe` |
 | `dados/rodadas_2t.ORIGINAL-agente.csv` | `d3d439ea9ec1767018b65186755bbae26b1eb5cdfc386518f5ae4dbc572a85de` |
 | `dados/rodadas_2t.csv` | `dc12715f242c0eb41f4ad7a84c80f2c0f7fad18600ac8aac39366ac32b76098b` |
@@ -46,6 +48,7 @@ chain_hash: `7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e` (
 | `resultados/calibra_sigma.json` | `745bd42e292d3aa5890bae4e0a4bfcefb9dec98a2018b119deceef60753ade7d` |
 | `resultados/modelo_2t.json` | `dc3480d39e495c23ced1e8fc828003744dd4834ac5db89c8e657b8569daa5334` |
 | `resultados/pesquisas_avaliadas_2012_2022.csv` | `5bd3ee34498f01d1aaed3d0cc86ee8ede6387baa1fc5916eca9343b4c68394c3` |
+| `resultados/placar.json` | `9b79c06b9a086ac77a572441e78b2dcb5db69dabcf3baa684235b60519db95a4` |
 | `resultados/probabilidade.json` | `c69e99e60b26620ad787f2d843f6932de9a96e01c11419165213cea6f78daa8a` |
 | `resultados/ranking_2012_2022.json` | `edc89204278167df96bf8f90e77b6373792988019429f04821c6020e3584f488` |
 | `resultados/ranking_presidencial_1989_2026.json` | `d61e0bb65484c91f11b7eefb9c9c1ef631a8f14537d1c2d230912e39453bd91a` |
@@ -53,8 +56,9 @@ chain_hash: `7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e` (
 | `resultados/vies_casa_por_ciclo.json` | `e2bdf1086288ae931a66244152cdbb9c503e22e26fd2cec6c22bee7552f92ee0` |
 | `resultados/vies_direcao_2012_2022.json` | `d2e4d70bdb6d08690cad2e59a0eca5838ab35a7d2f2a452c5fafd2c13826f68f` |
 | `resultados/vies_ligacao_2026.json` | `47206a3bb5a7126682cde603f6e4a4460d7bad932b073d1eaf54515ea437ed0e` |
-| `run_all.py` | `603a00e8648a438fc43c80bedc2388db0c8310b71ae1351d4d9fe57e8eec0489` |
+| `run_all.py` | `c4b6cda922c11c549c286efffdd66b5f59478c4aa753eabefb948b8cf9d1a26e` |
 | `site/material/index.pt-br.mdx` | `469857f6b9ea87f6375a29ad7fd57f5dbe272ddaf5a571b31b0be2a7493e8c0c` |
 | `site/material/pesquisas-2026.data.ts` | `562245b9ac64b9bf7ff62c820d3125c00908253bf86aba4386f7307bda749e80` |
 | `tests/test_numeros_publicados.py` | `420221369dced0e996371d0813c0415d4d1f469e163a70284efda471dfe40f26` |
+| `tests/test_placar.py` | `33a082dd9fc616eedff87c469cc1dc4a8f8fc9677001268277876e12e1170d29` |
 | `tests/test_reduz_tse.py` | `273c18b7c0931da80466c77ceec1f831c98ea6585e10ace53bddb9e716eb4d5d` |

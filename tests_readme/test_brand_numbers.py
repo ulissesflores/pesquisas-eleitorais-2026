@@ -274,15 +274,15 @@ class TestReadmes(unittest.TestCase):
             texto = (RAIZ / nome).read_text(encoding="utf-8")
             self.assertIn(f"-{n}_passing-", texto, nome)
 
-    def test_retrato_datado_e_sem_resultado(self) -> None:
-        """The runoff is a snapshot of 23 October 2026; no README says who won."""
+    def test_retrato_datado_e_veredito(self) -> None:
+        """The runoff is a snapshot of 23 October 2026; the verdict exists and every README points to it."""
         for nome in LANGS.values():
             texto = (RAIZ / nome).read_text(encoding="utf-8")
             self.assertIn("2026-10-23", texto, nome)
             self.assertIn("PREREGISTRATION.md", texto, nome)
             self.assertEqual(texto.count("> [!WARNING]"), 1, nome)
         veredito = (RAIZ / "PREREGISTRATION.md").read_text(encoding="utf-8").split("## Veredito")[1]
-        self.assertIn("(preenchido após a totalização do TSE)", veredito)
+        self.assertEqual([f"| P{i} |" in veredito for i in range(1, 8)], [True] * 7)
 
     def test_seletor_de_idiomas_e_destaque_do_corrente(self) -> None:
         for lang, nome in LANGS.items():

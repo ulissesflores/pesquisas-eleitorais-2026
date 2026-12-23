@@ -1,6 +1,6 @@
 [project]
 name = "pesquisas-eleitorais-2026"
-version = "0.1.0"
+version = "0.2.0"
 description = "Acurácia das pesquisas presidenciais brasileiras 1989-2026, direção do erro e cenários do 2º turno de 2026"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"

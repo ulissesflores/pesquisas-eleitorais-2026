@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Se usar estes dados ou este código, cite assim."
 title: "Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno"
-version: 0.1.0
-date-released: 2026-10-23
+version: 0.2.0
+date-released: 2026-12-23
 license: GPL-3.0-or-later
 repository-code: "https://github.com/ulissesflores/pesquisas-eleitorais-2026"
 url: "https://ulissesflores.com/artigos/pesquisas-eleitorais-2026"

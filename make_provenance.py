@@ -18,7 +18,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent
 OUT = RAIZ / "output"
-SELADOS = ["codigo/*.py", "tests/*.py", "run_all.py", "dados/*.csv", "dados/externo/tse/*.csv",
+SELADOS = ["codigo/*.py", "tests/*.py", "run_all.py", "dados/*.csv", "dados/*.json", "dados/externo/tse/*.csv",
            "dados/externo/pindograma_ranking_de_institutos/data/**/*.csv",
            "dados/externo/pindograma_site_ranking/ranking_2024-09-24.csv",
            "resultados/*.json", "resultados/*.csv", "artigo/artigo-v1.md", "site/material/index.pt-br.mdx",

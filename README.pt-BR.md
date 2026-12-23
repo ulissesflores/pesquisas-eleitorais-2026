@@ -5,7 +5,7 @@
   <img alt="pesquisas-eleitorais-2026: Retrato de 23 out 2026: mediana de 51,0%, 77% de chance pelo modelo para Flávio. A média das pesquisas subestimou a direita em 6 de 6 primeiros turnos." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
-**A média das pesquisas finais subestimou a direita no primeiro turno nas seis eleições de 2002 a 2022; no segundo turno o erro foi pequeno e e variou de sinal. O retrato do segundo turno de 23 de outubro de 2026 (51,0% para Flávio Bolsonaro, 77% de chance pelo modelo) foi registrado antes do voto; este repositório não tem o resultado.**
+**A média das pesquisas finais subestimou a direita no primeiro turno nas seis eleições de 2002 a 2022; no segundo turno desses anos o erro típico foi de 1,25 ponto e o maior, de 2,5, em 2002. A direção do erro variou entre as eleições. Em 23 de outubro de 2026, dois dias antes do segundo turno, a mediana das pesquisas dava a Flávio Bolsonaro 51,0% dos votos válidos, e o modelo, 77% de chance de vencer. Lula venceu com 51,79%. Das sete previsões registradas, uma acertou, uma acertou em parte e cinco erraram.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -14,7 +14,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![testes: 10](https://img.shields.io/badge/tests-10_passing-0f766e)
 ![reprodutível: cadeia SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
-![dados coletados em 2026-10-23](https://img.shields.io/badge/data%20collected-2026--10--23-c2410c)
+![pesquisas coletadas em 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
 
 </div>
@@ -25,16 +25,15 @@
 > erro histórico das médias das pesquisas finais nos seis segundos turnos presidenciais de 2002 a 2022 (1,25 pontos
 > percentuais), o modelo lhe dava 77% de chance de vitória nas suposições centrais (de 55% a 79% entre os
 > cenários do modelo central sem ajuste de viés): favorito, com muita incerteza. No primeiro turno, a média das pesquisas
-> finais subestimou o candidato de direita nas seis eleições de 2002 a 2022, e as 12 pesquisas finais de 2026 ficaram
-> abaixo da percentual oficial de votos válidos de Flávio; no segundo turno, o erro histórico médio foi de −0,30 pontos
+> finais subestimou o candidato de direita nas seis eleições de 2002 a 2022; no segundo turno, o erro histórico médio foi de −0,30 pontos
 > percentuais (erro-padrão 0,54, 4 de 6 eleições com sinal negativo), sem evidência conclusiva de viés
 > direcional.
 
 > [!WARNING]
-> **Um retrato datado, não a leitura de hoje.** Tudo o que se diz do segundo turno de 2026 é o estado das pesquisas em 23 de
-> outubro de 2026. Este repositório foi criado nessa data, antes do voto, e não mede o resultado: o veredito das sete
-> previsões registradas continua vazio em [`PREREGISTRATION.md`](PREREGISTRATION.md). A história e a comparação entre institutos
-> não dependem dessa data.
+> **Um retrato datado, não a leitura de hoje.** A previsão original para o segundo turno de 2026 reflete as pesquisas disponíveis em 23 de
+> outubro de 2026. Este repositório foi criado nessa data, antes do voto, e a previsão original ficou sem mudança: o resultado e o veredito das
+> sete previsões estão em [`PREREGISTRATION.md`](PREREGISTRATION.md). A análise histórica e a comparação
+> entre institutos até 2022 não dependem dessa data.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
@@ -70,7 +69,7 @@ Este repositório guarda os dados e o código de um estudo sobre a acurácia das
 
 | | |
 |---|---|
-| Dados coletados | 23 de outubro de 2026 (pesquisas e o arquivo de registro do TSE daquele dia) |
+| Dados coletados | 23 de outubro de 2026 (pesquisas e o arquivo de registro do TSE daquele dia) e 23 de dezembro de 2026 (resultado oficial do segundo turno) |
 | Segundo turno de 2026 | 38 rodadas de 17 institutos no agregado; 40 rodadas nos dados (ver Resultados) |
 | História | pesquisas finais presidenciais de 1989 a 2022; 4.974 pesquisas elegíveis de fim de campanha de 2012 a 2022 |
 | Cálculo | só a biblioteca padrão do Python (3.11+); o Pillow é opcional, para a imagem de capa |
@@ -98,13 +97,13 @@ provenance verified: <chain_hash de output/provenance.json>
 
 ## Resultados
 
-O segundo turno, como retrato de 23 de outubro de 2026 (o repositório não tem o resultado):
+O segundo turno, como retrato de 23 de outubro de 2026 (antes do resultado):
 
 | Pergunta | Resposta |
 |---|---|
 | Centro do segundo turno | 51,0% Flávio contra 49,0% Lula: mediana da pesquisa elegível mais recente coletada de cada um dos 17 institutos (a mediana de todas as 38 rodadas é 51,1%) |
 | Chance de vitória de Flávio pelo modelo | 77%: o erro histórico das médias das pesquisas feitas nos sete dias anteriores ao voto (1,25 pontos) combinado com a incerteza de bootstrap da mediana (1,26 pontos no total), t de Student com 6 graus de liberdade, sem ajuste de viés; 69% só com os 8 institutos que têm 20 ou mais pesquisas finais de 2012 a 2022; 55% se a queda do início de outubro continuasse; de 92% a 62% para outras escalas de erro (0,7 a 3,3 pontos) |
-| O primeiro turno de 2026 subestimou Flávio? | Todas as 12 pesquisas finais o registraram abaixo da fatia oficial de votos válidos, 10 delas por mais de meio ponto (duas com diferença de até 0,03 ponto; uma delas, a Palver, publicou percentuais sobre o total de votos, não sobre os votos válidos). Erro médio do seu percentual entre os dois principais candidatos: −1,89 pontos; do seu percentual registrado: −3,57 pontos. Os erros de Lula são mistos: 5 abaixo e 4 acima por mais de meio ponto, 3 a menos de meio ponto |
+| As pesquisas finais do primeiro turno de 2026 subestimaram Flávio? | Das 12 pesquisas finais, 11 permitem comparação direta, e as 11 o registraram abaixo da fatia oficial de votos válidos: 10 por mais de meio ponto, a Veritá por 0,03, dentro do arredondamento. A Palver publicou percentuais sobre o total de votos, não sobre os votos válidos. Erro médio do seu percentual entre os dois principais candidatos, nas 12: −1,89 ponto (−2,17 sem a Palver); do seu percentual de votos válidos, nas 11: −3,89 pontos. As mesmas 11 erraram Lula para os dois lados: 4 abaixo e 4 acima por mais de meio ponto, 3 com diferença de até meio ponto |
 | O segundo turno repete o erro do primeiro? | Não nos dados históricos: correlação −0,61 entre os dois erros (n = 6) |
 | A acurácia passada prevê a futura? | Pouco: Spearman de 0,06 a 0,38 no erro relativo da margem |
 | Algum instituto erra sempre para o mesmo lado? | Padrões sugestivos, nenhum conclusivo; exploratório, em 12 institutos selecionados: em relação aos concorrentes, a Veritá pendeu ao PT em 0 de 5 ciclos eleitorais e a Paraná em 0 de 4 |
@@ -127,7 +126,7 @@ Das 40 rodadas de `dados/rodadas_2t.csv`, 38 entram no agregado. Uma rodada da A
 
 | Afirmado (e testado) | Não afirmado |
 |---|---|
-| Os números das tabelas, recalculáveis a partir de `dados/` | O resultado do segundo turno de 2026: o repositório não o tem, e o veredito das previsões registradas está vazio |
+| Os números das tabelas, recalculáveis a partir de `dados/` | Que as previsões deram certo: cinco das sete erraram, e as pesquisas mais recentes dos 17 institutos disponíveis até 23 de outubro de 2026 superestimaram a fatia de Flávio nos votos válidos (classificação de dezembro em [`PREREGISTRATION.md`](PREREGISTRATION.md); resultados numéricos em `resultados/placar.json`, calculados por `codigo/placar.py`) |
 | A calibração histórica do erro, a partir de seis segundos turnos presidenciais | Que 77% seja frequência de longo prazo: é uma conjectura implicada pelo modelo, a partir de seis eleições, construída sobre o erro de médias das pesquisas feitas nos sete dias anteriores ao voto e aplicada a uma mediana das pesquisas mais recentes, e é a leitura de 23 de outubro de 2026, não a de hoje |
 | Nenhum padrão direcional conclusivo entre os 12 institutos testados por ciclo eleitoral | A ausência de viés em qualquer instituto: não rejeitar uma hipótese nula não a prova, e nem todo instituto foi testado |
 | Os percentuais coletados em 23 de outubro de 2026 e o arquivo do TSE daquele dia são evidência congelada | Que as pesquisas possam ser coletadas de novo: reportagens mudam e o TSE regenera o arquivo todo dia (ver [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |
@@ -182,7 +181,7 @@ mantêm as licenças de origem, veja o [`NOTICE`](NOTICE).
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```
@@ -196,3 +195,7 @@ Esta versão não tem DOI. Metadados legíveis por máquina: [`CITATION.cff`](CI
 - Shirani-Mehr, H., Rothschild, D., Goel, S., & Gelman, A. (2018). Disentangling bias and variance in election polls. *Journal of the American Statistical Association, 113*(522), 607-614. <https://doi.org/10.1080/01621459.2018.1448823>
 - Jennings, W., & Wlezien, C. (2018). Election polling errors across time and space. *Nature Human Behaviour, 2*(4), 276-283. <https://doi.org/10.1038/s41562-018-0315-6>
 - Pindograma (2024). Ranking de institutos de pesquisa. <https://github.com/pindograma/ranking_de_institutos>
+
+---
+
+**Correção, 2026-12-23.** A tabela de resultados contava as 12 pesquisas finais do primeiro turno abaixo da fatia oficial de Flávio. Os percentuais da Palver são sobre o total de votos, não os válidos: só as outras 11 se comparam direto. O erro médio, −3,57 com as bases misturadas, agora é −3,89. A versão técnica selada, [`artigo/artigo-v1.md`](artigo/artigo-v1.md), mantém a contagem antiga.

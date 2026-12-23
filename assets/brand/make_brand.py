@@ -11,7 +11,7 @@ probability and its range over the scenarios without bias adjustment; card 3 and
 rows of the chart, the error of the final poll average against the right-wing candidate in the six
 elections from 2002 to 2022; card 4 and the runoff rows of the chart, the size and the lack of
 direction of the same error in the six presidential runoffs. Nothing here measures the result of
-the 2026 runoff, which this repository does not hold.
+the 2026 runoff, whose result is kept apart, in PREREGISTRATION.md.
 
 Inputs
 ------
