@@ -1,8 +1,8 @@
 # Reprodutibilidade
 
-## Dois selos
+## O que se refaz e o que está congelado
 
-1. **Derivação reproduzível.** Tudo em `resultados/`, `artigo/artigo-v1.md` e `site/material/` é recalculado por
+1. **Derivação reproduzível.** Tudo em `resultados/`, menos as saídas do item 3, `artigo/artigo-v1.md` e `site/material/` é recalculado por
    `python3 -I run_all.py` a partir de `dados/` e `codigo/`, só com a biblioteca padrão do Python 3.11+. O
    `chain_hash` de `output/provenance.json` sela código, testes, dados declarados e resultados; `run_all.py` termina
    com `python3 -I make_provenance.py --verify`, que recalcula o selo e reprova qualquer divergência. Código e dados
@@ -11,7 +11,10 @@
 2. **Evidência congelada, não re-rodável.** A coleta dos percentuais de cada pesquisa (reportagens e relatórios de
    institutos lidos em 23/10/2026) e o arquivo de registro do TSE daquele dia não podem ser refeitos: o TSE regenera
    o arquivo diariamente e reportagens mudam. Por isso a cópia reduzida do arquivo do TSE (sem dado pessoal, `docs/privacy-removals.md`) fica em `dados/externo/tse/` e cada
-   linha de `dados/*.csv` traz a URL de onde o número saiu.
+   linha de `dados/*.csv` coletada à mão traz a URL de onde o número saiu.
+3. **Saídas congeladas, re-rodáveis com download.** `resultados/virada_*.tsv` e `resultados/virada_*.txt` saem de roteiros que
+   pedem Python 3.12, `requirements-virada.txt` e arquivos grandes do TSE. `run_all.py` não os roda; o selo cobre as saídas byte a byte.
+   `dados/historico_segundos_turnos.csv` também vem do TSE e se refaz do mesmo jeito.
 
 ## Trilha 1, leve (segundos)
 
@@ -19,7 +22,7 @@
 python3 -I run_all.py
 ```
 
-Saída esperada nas últimas linhas: `[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos` e
+Saída esperada nas últimas linhas: `[ok] test_virada.py::test_comparecimento` e
 `provenance verified: <chain_hash>`.
 
 ## Trilha 2, conferência de fora
@@ -28,6 +31,8 @@ Saída esperada nas últimas linhas: `[ok] test_reduz_tse.py::test_zips_oficiais
 - Base 2012-2022: clone https://github.com/pindograma/ranking_de_institutos e compare `data/` com
   `dados/externo/pindograma_ranking_de_institutos/data/`. Há uma diferença esperada: a cópia não tem a coluna `hirer` de
   `polls/late_polls_2012_2014_2016_2018.csv` (`docs/privacy-removals.md` diz como conferir).
+
+- Virada do segundo turno: `docs/virada.md` traz os endereços, os SHA-256 e os comandos. Refeita em 23/12/2026 por esses comandos.
 
 ## O que não pode ser re-rodado
 

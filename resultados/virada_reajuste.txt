@@ -1,0 +1,10 @@
+corr reaj x valor de set: 0.34 | desvio do reaj 8.4
+g     reaj=+0.0094 (ep 0.0032, t +3.0) |  reaj v9 pb xf1 xcury xrenan xcaiado xzema bn lp
+g     reaj=+0.0165 (ep 0.0038, t +4.3) |  reaj pb xf1 xcury xrenan xcaiado xzema bn lp
+g22   reaj=+0.0000 (ep 0.0012, t +0.0) |  reaj v9 pb s1p b1ps bn22 lp
+g22   reaj=-0.0024 (ep 0.0027, t -0.9) |  reaj pb s1p b1ps bn22 lp
+g     reaj=+0.0093 (ep 0.0032, t +2.9) |  reaj v9 pb xf1 xcury xrenan xcaiado xzema bn lp g22
+g     reaj=+0.0054 (ep 0.0034, t +1.6) |  reaj v9 pb s1 s1q bn lp
+g22   reaj=-0.0050 (ep 0.0030, t -1.7) |  reaj v9 pb s1p s1pq bn22 lp
+s1    reaj=-0.0132 (ep 0.0071, t -1.8) |  reaj v9 pb s1p b1ps lp
+pp    v9=+0.0118 (ep 0.0050, t +2.3) |  v9 pb lp

@@ -1,0 +1,7 @@
+# Só para codigo/virada_secoes.py, virada_origem*.py, virada_testes_secao.py, virada_beneficios.py e virada_reajuste.py.
+# Pedem Python 3.12 ou mais novo. O resto do repositório, virada_historica.py incluído, usa apenas a biblioteca padrão, em 3.11 ou mais novo.
+duckdb==2.0.1
+numpy==2.5.5
+pandas==3.1.2
+pyarrow==27.0.0
+scipy==1.18.1

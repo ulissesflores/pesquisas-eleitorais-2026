@@ -12,7 +12,7 @@
 ![código: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![texto y figuras: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![pruebas: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
+![pruebas: 27](https://img.shields.io/badge/tests-27_passing-0f766e)
 ![reproducible: cadena SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![encuestas recogidas el 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -39,6 +39,8 @@
 Artículo, solo en portugués: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Versión técnica, también en portugués:
 [`artigo/artigo-v1.md`](artigo/artigo-v1.md).
 
+Segundo artículo, sobre cómo Lula dio la vuelta a la elección entre las dos vueltas: <https://ulissesflores.com/es/artigos/virada-segundo-turno-2026>. Cómo rehacer sus cálculos, en portugués: [`docs/virada.md`](docs/virada.md).
+
 Este repositorio guarda los datos y el código de un estudio sobre la precisión de las encuestas presidenciales brasileñas, el lado hacia el que se equivocan y lo que decían las encuestas antes de la segunda vuelta de 2026: las encuestas finales presidenciales de 1989 a 2026, 4.974 observaciones elegibles de encuestas de fin de campaña de presidente, gobernador y alcalde de 2012 a 2022 (primera vuelta hasta 21 días y segunda vuelta hasta 14 días antes del voto), las 38 rondas de la segunda vuelta de 2026 contrastadas con el registro del Tribunal Superior Electoral (TSE), el código que recalcula cada tabla y pruebas que comprueban resultados publicados seleccionados. El texto del estudio está en `artigo/`, en portugués; el código, las columnas de datos y los comentarios mantienen ese idioma.
 
 ## Qué aporta este repositorio
@@ -57,7 +59,7 @@ Este repositorio guarda los datos y el código de un estudio sobre la precisión
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Grabación de terminal: python3 -I make_provenance.py --verify recalcula el sello y muestra provenance verified con el hash de la cadena; python3 -I run_all.py reproduce los resultados, ejecuta las 18 pruebas y comprueba el sello otra vez" src="assets/demo/verify-light.gif" width="760">
+  <img alt="Grabación de terminal: python3 -I make_provenance.py --verify recalcula el sello y muestra provenance verified con el hash de la cadena; python3 -I run_all.py reproduce los resultados, ejecuta las 27 pruebas y comprueba el sello otra vez" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -68,9 +70,9 @@ Este repositorio guarda los datos y el código de un estudio sobre la precisión
 | Datos recogidos | 23 de octubre de 2026 (encuestas y el archivo de registro del TSE de ese día) y 23 de diciembre de 2026 (resultado oficial de la segunda vuelta) |
 | Segunda vuelta de 2026 | 38 rondas de 17 institutos en el agregado; 40 rondas en los datos (véase Resultados) |
 | Historia | encuestas finales presidenciales de 1989 a 2022; 4.974 encuestas elegibles de fin de campaña de 2012 a 2022 |
-| Cálculo | solo la biblioteca estándar de Python (3.11+); Pillow es opcional, para la imagen de portada |
+| Cálculo | solo la biblioteca estándar de Python (3.11+); Pillow es opcional, para la imagen de portada; la mayoría de los scripts del segundo artículo necesita `requirements-virada.txt` y archivos grandes del TSE |
 | Sello | una cadena SHA-256 sobre código, pruebas, datos de entrada y resultados (números normalizados a seis decimales) |
-| Pruebas | 18 pruebas selladas de resultados publicados seleccionados (`tests/`); las pruebas del README (`tests_readme/`) quedan fuera del sello |
+| Pruebas | 27 pruebas selladas de resultados publicados seleccionados (`tests/`); las pruebas del README (`tests_readme/`) quedan fuera del sello |
 | Licencias | código GPL-3.0-or-later; texto, tablas y figuras CC-BY-4.0 |
 
 ## Inicio rápido
@@ -85,9 +87,10 @@ python3 -m unittest discover -s tests_readme
 Últimas líneas esperadas del tercer comando, `python3 -I run_all.py` (el hash es el `chain_hash` de `output/provenance.json`):
 
 ```text
-[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
-[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
-[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
+[ok] test_virada.py::test_origem
+[ok] test_virada.py::test_primeira_conta
+[ok] test_virada.py::test_urna_e_folha
+[ok] test_virada.py::test_comparecimento
 provenance verified: <chain_hash de output/provenance.json>
 ```
 
@@ -141,14 +144,14 @@ Una cadena SHA-256 sella el código, las pruebas, los datos de entrada declarado
 
 ```text
 codigo/        scripts (orden en run_all.py)
-dados/         rondas y series (URL de fuente en las encuestas recogidas); externo/ = copias reducidas del TSE (rehechas con codigo/reduz_tse.py) y Pindograma, sin cambios salvo una columna retirada; ambos difieren de su fuente por privacidad (docs/privacy-removals.md)
-resultados/    salidas JSON/CSV
+dados/         rondas, series (URL de fuente en las encuestas recogidas) y segundas vueltas anteriores, sumadas de los archivos del TSE; externo/ = copias reducidas del TSE (rehechas con codigo/reduz_tse.py) y Pindograma, sin cambios salvo una columna retirada; ambos difieren de su fuente por privacidad (docs/privacy-removals.md)
+resultados/    salidas JSON, CSV, TSV y TXT
 artigo/        versión técnica (artigo-v1.md, montada desde artigo-v1.src.md)
 site/          fuente del artículo del sitio y material generado (MDX, conjuntos de datos de los gráficos, portada)
 tests/         números publicados como aserciones (sellado)
 tests_readme/  arte del README y README en cinco idiomas comprobados en parte con los datos (fuera del sello)
 assets/        arte del README dibujado por código (brand/) y grabación de terminal (demo/)
-docs/          adr/ (decisiones), community/ (guías traducidas)
+docs/          virada.md (cálculos del segundo artículo), adr/ (decisiones), community/ (guías traducidas)
 output/        sello de procedencia
 ```
 
@@ -180,7 +183,7 @@ conservan las licencias de origen, véase el [`NOTICE`](NOTICE).
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```

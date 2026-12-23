@@ -12,7 +12,7 @@
 ![codice: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![testo e figure: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![test: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
+![test: 27](https://img.shields.io/badge/tests-27_passing-0f766e)
 ![riproducibile: catena SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![sondaggi raccolti il 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -39,6 +39,8 @@
 Articolo, solo in portoghese: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Versione tecnica, anch'essa in portoghese:
 [`artigo/artigo-v1.md`](artigo/artigo-v1.md).
 
+Secondo articolo, su come Lula ha ribaltato il voto tra i due turni: <https://ulissesflores.com/it/artigos/virada-segundo-turno-2026>. Come rifare i suoi calcoli, in portoghese: [`docs/virada.md`](docs/virada.md).
+
 Questo repository contiene i dati e il codice di uno studio sull'accuratezza dei sondaggi presidenziali brasiliani, sulla direzione dei loro errori e su ciò che i sondaggi dicevano prima del ballottaggio del 2026: i sondaggi finali presidenziali dal 1989 al 2026, 4.974 osservazioni ammissibili di sondaggi di fine campagna per presidente, governatore e sindaco dal 2012 al 2022 (primo turno fino a 21 giorni e ballottaggio fino a 14 giorni prima del voto), le 38 rilevazioni del ballottaggio 2026 verificate nel registro del Tribunale Superiore Elettorale (TSE), il codice che ricalcola ogni tabella e test che verificano risultati pubblicati selezionati. Il testo dello studio è in `artigo/`, in portoghese; il codice, le colonne dei dati e i commenti mantengono quella lingua.
 
 ## Che cosa aggiunge questo repository
@@ -57,7 +59,7 @@ Questo repository contiene i dati e il codice di uno studio sull'accuratezza dei
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Registrazione del terminale: python3 -I make_provenance.py --verify ricalcola il sigillo e mostra provenance verified con l'hash della catena; python3 -I run_all.py riproduce i risultati, esegue i 18 test e verifica di nuovo il sigillo" src="assets/demo/verify-light.gif" width="760">
+  <img alt="Registrazione del terminale: python3 -I make_provenance.py --verify ricalcola il sigillo e mostra provenance verified con l'hash della catena; python3 -I run_all.py riproduce i risultati, esegue i 27 test e verifica di nuovo il sigillo" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -68,9 +70,9 @@ Questo repository contiene i dati e il codice di uno studio sull'accuratezza dei
 | Dati raccolti | 23 ottobre 2026 (sondaggi e il file di registro del TSE di quel giorno) e 23 dicembre 2026 (risultato ufficiale del ballottaggio) |
 | Ballottaggio 2026 | 38 rilevazioni di 17 istituti nell'aggregato; 40 rilevazioni nei dati (vedi Risultati) |
 | Storia | sondaggi finali presidenziali dal 1989 al 2022; 4.974 sondaggi ammissibili di fine campagna dal 2012 al 2022 |
-| Calcolo | solo la libreria standard di Python (3.11+); Pillow è facoltativo, per l'immagine di copertina |
+| Calcolo | solo la libreria standard di Python (3.11+); Pillow è facoltativo, per l'immagine di copertina; la maggior parte degli script del secondo articolo richiede `requirements-virada.txt` e file TSE di grandi dimensioni |
 | Sigillo | una catena SHA-256 su codice, test, dati di input e risultati (numeri normalizzati a sei decimali) |
-| Test | 18 test sigillati di risultati pubblicati selezionati (`tests/`); i test del README (`tests_readme/`) sono fuori dal sigillo |
+| Test | 27 test sigillati di risultati pubblicati selezionati (`tests/`); i test del README (`tests_readme/`) sono fuori dal sigillo |
 | Licenze | codice GPL-3.0-or-later; testo, tabelle e figure CC-BY-4.0 |
 
 ## Avvio rapido
@@ -85,9 +87,10 @@ python3 -m unittest discover -s tests_readme
 Ultime righe attese del terzo comando, `python3 -I run_all.py` (l'hash è il `chain_hash` di `output/provenance.json`):
 
 ```text
-[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
-[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
-[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
+[ok] test_virada.py::test_origem
+[ok] test_virada.py::test_primeira_conta
+[ok] test_virada.py::test_urna_e_folha
+[ok] test_virada.py::test_comparecimento
 provenance verified: <chain_hash di output/provenance.json>
 ```
 
@@ -141,14 +144,14 @@ Una catena SHA-256 sigilla il codice, i test, i dati di input dichiarati, i risu
 
 ```text
 codigo/        script (ordine in run_all.py)
-dados/         rilevazioni e serie (URL di fonte nei sondaggi raccolti); externo/ = copie ridotte del TSE (rifatte da codigo/reduz_tse.py) e Pindograma, senza modifiche tranne una colonna rimossa; entrambi differiscono dalla fonte per privacy (docs/privacy-removals.md)
-resultados/    output JSON/CSV
+dados/         rilevazioni, serie (URL di fonte nei sondaggi raccolti) e ballottaggi precedenti, sommati dai file del TSE; externo/ = copie ridotte del TSE (rifatte da codigo/reduz_tse.py) e Pindograma, senza modifiche tranne una colonna rimossa; entrambi differiscono dalla fonte per privacy (docs/privacy-removals.md)
+resultados/    output JSON, CSV, TSV e TXT
 artigo/        versione tecnica (artigo-v1.md, costruita da artigo-v1.src.md)
 site/          sorgente dell'articolo del sito e materiale generato (MDX, dataset dei grafici, copertina)
 tests/         numeri pubblicati come asserzioni (sigillato)
 tests_readme/  grafica del README e README in cinque lingue controllati in parte sui dati (fuori dal sigillo)
 assets/        grafica del README disegnata da codice (brand/) e registrazione del terminale (demo/)
-docs/          adr/ (decisioni), community/ (guide tradotte)
+docs/          virada.md (calcoli del secondo articolo), adr/ (decisioni), community/ (guide tradotte)
 output/        sigillo di provenienza
 ```
 
@@ -180,7 +183,7 @@ mantengono le licenze di origine, vedi il [`NOTICE`](NOTICE).
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```

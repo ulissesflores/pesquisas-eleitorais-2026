@@ -1,0 +1,170 @@
+{
+  "base": {
+    "disputas": 111,
+    "suplementares": 2,
+    "fora": [
+      [
+        1998,
+        "GOVERNADOR",
+        "PI",
+        "ordinária"
+      ]
+    ]
+  },
+  "presidente_2026": {
+    "ano": 2026,
+    "cargo": "PRESIDENTE",
+    "uf": "BR",
+    "tipo": "ordinária",
+    "lider": "FLAVIO BOLSONARO",
+    "segundo": "LULA",
+    "vantagem_1t": 1.8650044457376092,
+    "margem_2t": -3.570365768525211,
+    "giro": 5.43537021426282,
+    "virou": true,
+    "votos_novos": 14098232,
+    "fatia_do_segundo": 73.60280352883964
+  },
+  "presidentes_anteriores": [
+    {
+      "ano": 2002,
+      "cargo": "PRESIDENTE",
+      "uf": "BR",
+      "tipo": "ordinária",
+      "lider": "LULA",
+      "segundo": "JOSÉ SERRA",
+      "vantagem_1t": 23.248032971644204,
+      "margem_2t": 22.54143468539329,
+      "giro": 0.7065982862509124,
+      "virou": false,
+      "votos_novos": 27003425,
+      "fatia_do_segundo": 50.60578056302117
+    },
+    {
+      "ano": 2006,
+      "cargo": "PRESIDENTE",
+      "uf": "BR",
+      "tipo": "ordinária",
+      "lider": "LULA",
+      "segundo": "GERALDO ALCKMIN",
+      "vantagem_1t": 6.973149805004302,
+      "margem_2t": 21.65301484105193,
+      "giro": -14.67986503604763,
+      "virou": false,
+      "votos_novos": 9207486,
+      "fatia_do_segundo": -26.339339533071243
+    },
+    {
+      "ano": 2010,
+      "cargo": "PRESIDENTE",
+      "uf": "BR",
+      "tipo": "ordinária",
+      "lider": "DILMA",
+      "segundo": "JOSÉ SERRA",
+      "vantagem_1t": 14.291888112423653,
+      "margem_2t": 12.106039419300167,
+      "giro": 2.1858486931234857,
+      "virou": false,
+      "votos_novos": 18680200,
+      "fatia_do_segundo": 56.632718065117075
+    },
+    {
+      "ano": 2014,
+      "cargo": "PRESIDENTE",
+      "uf": "BR",
+      "tipo": "ordinária",
+      "lider": "DILMA",
+      "segundo": "AÉCIO NEVES",
+      "vantagem_1t": 8.046674740844407,
+      "margem_2t": 3.2782722047307056,
+      "giro": 4.768402536113702,
+      "virou": false,
+      "votos_novos": 27377394,
+      "fatia_do_segundo": 58.96815452924409
+    },
+    {
+      "ano": 2018,
+      "cargo": "PRESIDENTE",
+      "uf": "BR",
+      "tipo": "ordinária",
+      "lider": "JAIR BOLSONARO",
+      "segundo": "FERNANDO HADDAD",
+      "vantagem_1t": 16.753697818592563,
+      "margem_2t": 10.260462560061164,
+      "giro": 6.493235258531399,
+      "virou": false,
+      "votos_novos": 24219692,
+      "fatia_do_segundo": 64.81855756051729
+    },
+    {
+      "ano": 2022,
+      "cargo": "PRESIDENTE",
+      "uf": "BR",
+      "tipo": "ordinária",
+      "lider": "LULA",
+      "segundo": "JAIR BOLSONARO",
+      "vantagem_1t": 5.233167305421745,
+      "margem_2t": 1.8048102343443153,
+      "giro": 3.4283570710774294,
+      "virou": false,
+      "votos_novos": 10220504,
+      "fatia_do_segundo": 69.80095110769489
+    }
+  ],
+  "virada": {
+    "todas": {
+      "casos": 29,
+      "de": 111,
+      "pct": 26.126126126126124,
+      "ic95": [
+        18.85008313378938,
+        34.99939301422667
+      ]
+    },
+    "ate_3_pontos": {
+      "casos": 12,
+      "de": 23,
+      "pct": 52.17391304347826,
+      "ic95": [
+        32.96242986421849,
+        70.76313046005427
+      ]
+    },
+    "ate_5_pontos": {
+      "casos": 15,
+      "de": 34,
+      "pct": 44.11764705882353,
+      "ic95": [
+        28.883240215296745,
+        60.546382210816304
+      ]
+    },
+    "curva_na_vantagem_de_2026": {
+      "vantagem": 1.8650044457376092,
+      "pct": 47.72348778152607,
+      "ic95": [
+        33.42646229343123,
+        62.40354489872195
+      ]
+    }
+  },
+  "fatia_igual_ou_maior_que_a_de_2026": {
+    "casos": 20,
+    "de": 111,
+    "pct": 18.01801801801802,
+    "ic95": [
+      11.977496148864882,
+      26.19821718149624
+    ]
+  },
+  "fatia_mediana": 56.36905913239337,
+  "giro_igual_ou_maior_que_o_de_2026": {
+    "casos": 44,
+    "de": 111,
+    "pct": 39.63963963963964,
+    "ic95": [
+      31.033119486484406,
+      48.93929469095652
+    ]
+  }
+}

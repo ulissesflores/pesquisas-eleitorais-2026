@@ -1,0 +1,95 @@
+--- 2022: totais
+      sum(l1)     sum(b1)     outros   sum(bn1)      sum(t1)     sum(l2)     sum(b2)   sum(bn2)      sum(t2)  count_star()
+0  57259504.0  51072345.0  9897870.0  5452653.0  123682372.0  60345999.0  58206354.0  5700443.0  124252796.0        472028 
+
+--- detalhe 2026
+   t  count_star()      sum(ap)    sum(comp)  mais_que_aptos  count(rec)
+0  1        499248  158745502.0  125275835.0             0.0      499248
+1  2        499248  158745502.0  128236074.0             0.0      499248 
+
+   t  count_star()      sum(ap)    sum(comp)  mais_que_aptos
+0  1        472075  156454011.0  123682372.0             0.0
+1  2        472075  156454011.0  124252796.0             0.0 
+
+--- origem do voto
+   t                                                               orig  count_star()
+0  1                                                    Urna Eletrônica        499126
+1  1  BU gerado por RED em urna de seção *** RED - Recuperador de dados            50
+2  1                                                        Totalização            41
+3  1                                                Sistema de apuração            31
+4  2                                                    Urna Eletrônica        499162
+5  2                                                        Totalização            41
+6  2                                                Sistema de apuração            29
+7  2  BU gerado por RED em urna de seção *** RED - Recuperador de dados            14
+8  2                          BU gerado por RED em urna de contingência             2 
+
+--- extremos: secoes com 50+ validos onde um candidato tem >=99%
+         k   lula  dir
+0  2026 t1   80.0  1.0
+1  2026 t2  186.0  6.0
+2  2022 t2  242.0  1.0 
+
+--- aumento de comparecimento da secao contra ganho de margem de Lula
+   ntile      n  dcomp_pp  dmargem_pp
+0      1  49895     -4.06        3.51
+1      2  49895     -0.75        3.91
+2      3  49895      0.29        3.84
+3      4  49895      1.01        3.83
+4      5  49895      1.63        3.87
+5      6  49895      2.21        3.92
+6      7  49895      2.81        4.08
+7      8  49895      3.48        4.26
+8      9  49895      4.33        4.56
+9     10  49895      6.22        5.53 
+
+--- modelo de urna: ganho de Lula (pp dos validos) dentro do mesmo municipio e zona
+        ue       n  ganho_bruto  ganho_dentro_zona     ep  nivel_dentro_zona
+0  UE 2013   12418         6.48              0.069  0.020             -0.392
+1  UE 2015   87330         6.52             -0.030  0.008             -0.131
+2  UE 2020  200230         6.36              0.004  0.005              0.019
+3  UE 2022  198438         6.46              0.005  0.005              0.063 
+
+--- 2022 x 2026 por secao pareada: correlacao do voto de Lula no 2o turno
+        n         r        l26        l22
+0  460579  0.972737  51.602956  50.851597 
+
+--- por UF: 2o turno 2022 e 2026
+    uf    l22    l26   dif
+0   TO  51.36  48.63 -2.73
+1   MA  71.14  69.54 -1.59
+2   RS  43.65  42.16 -1.49
+3   CE  69.97  68.93 -1.04
+4   MT  34.92  33.94 -0.98
+5   PI  76.86  75.88 -0.98
+6   GO  41.29  40.34 -0.95
+7   BA  72.12  71.31 -0.81
+8   PR  37.60  37.42 -0.18
+9   SC  30.73  30.58 -0.15
+10  MS  40.51  40.40 -0.11
+11  MG  50.20  50.43  0.23
+12  PA  54.75  55.02  0.27
+13  RN  65.10  65.72  0.62
+14  PB  66.62  67.46  0.84
+15  RO  29.34  30.39  1.05
+16  SP  44.76  46.15  1.39
+17  ES  41.96  43.63  1.67
+18  AL  58.68  60.77  2.09
+19  PE  66.93  69.20  2.27
+20  SE  67.21  69.53  2.33
+21  ZZ  51.28  53.86  2.57
+22  AM  51.10  54.02  2.92
+23  RJ  43.47  46.90  3.42
+24  RR  23.92  27.54  3.62
+25  AC  29.70  33.43  3.73
+26  AP  48.64  52.88  4.24
+27  DF  41.19  45.72  4.54 
+
+--- hora de recebimento do BU, 2o turno
+                    h       n   lula
+0 2026-10-25 17:00:00    1868  55.53
+1 2026-10-25 19:00:00  110033  49.43
+2 2026-10-25 20:00:00  330528  52.20
+3 2026-10-25 21:00:00   56660  53.75
+4 2026-10-25 22:00:00     115  67.33
+5 2026-10-25 23:00:00       2  85.68 
+

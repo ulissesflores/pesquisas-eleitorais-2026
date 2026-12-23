@@ -7,7 +7,7 @@ Uso:
 Fica FORA do selo (informativo): a capa PNG, que depende da versão do Pillow e da plataforma.
 Resultados numéricos (resultados/*.json e *.csv) entram no selo com números arredondados a 6 casas:
 a libm de cada sistema (log, exp, erf) difere na última casa binária, e o selo tem de valer em
-macOS e Linux. Código e dados de entrada entram byte a byte.
+macOS e Linux. Código, dados de entrada e as saídas congeladas (resultados/*.tsv e *.txt) entram byte a byte.
 """
 import csv
 import hashlib
@@ -21,7 +21,7 @@ OUT = RAIZ / "output"
 SELADOS = ["codigo/*.py", "tests/*.py", "run_all.py", "dados/*.csv", "dados/*.json", "dados/externo/tse/*.csv",
            "dados/externo/pindograma_ranking_de_institutos/data/**/*.csv",
            "dados/externo/pindograma_site_ranking/ranking_2024-09-24.csv",
-           "resultados/*.json", "resultados/*.csv", "artigo/artigo-v1.md", "site/material/index.pt-br.mdx",
+           "resultados/*.json", "resultados/*.csv", "resultados/*.tsv", "resultados/*.txt", "artigo/artigo-v1.md", "site/material/index.pt-br.mdx",
            "site/material/pesquisas-2026.data.ts"]
 
 

@@ -4,7 +4,8 @@ Uso:
     python3 -I run_all.py            # resultados -> testes -> verificação do selo de proveniência
     python3 -I run_all.py --selar    # idem, mas regrava o selo (só depois de mudar dado ou código)
 
-Sem dependências fora da biblioteca padrão. A capa (codigo/capa.py) precisa de Pillow e é opcional.
+Sem dependências fora da biblioteca padrão. Os outros roteiros virada_* e historico_tse_* ficam fora daqui: pedem
+requirements-virada.txt e arquivos grandes do TSE (docs/virada.md); o selo e os testes cobrem as saídas deles. A capa (codigo/capa.py) precisa de Pillow e é opcional.
 """
 import importlib
 import runpy
@@ -15,7 +16,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 # ordem de dependência: cada etapa lê o que as anteriores gravaram em resultados/
 ETAPAS = ["confere_tse", "ranking", "calibra_sigma", "acuracia_1t_2026", "modelo_2t", "vies", "probabilidade",
-          "ranking_presidencial", "transferencia", "placar", "tabelas", "site_charts", "site_mdx"]
+          "ranking_presidencial", "transferencia", "placar", "virada_historica", "tabelas", "site_charts", "site_mdx"]
 
 
 def rodar_etapas():

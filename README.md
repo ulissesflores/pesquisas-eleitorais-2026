@@ -12,7 +12,7 @@
 ![code: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![text and figures: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![tests: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
+![tests: 27](https://img.shields.io/badge/tests-27_passing-0f766e)
 ![reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![polls collected 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -39,6 +39,8 @@
 Article, in Portuguese only: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Technical version, also in Portuguese:
 [`artigo/artigo-v1.md`](artigo/artigo-v1.md).
 
+Second article, on how Lula turned the race around between the two rounds: <https://ulissesflores.com/en/artigos/virada-segundo-turno-2026>. How to redo its calculations, in Portuguese: [`docs/virada.md`](docs/virada.md).
+
 This repository holds the data and the code behind a study of how accurate Brazilian presidential polls are, which way they err, and what the polls said before the 2026 runoff: the final presidential polls from 1989 to 2026, 4,974 eligible late-campaign poll observations for president, governor and mayor from 2012 to 2022 (first-round polls up to 21 days and runoff polls up to 14 days before the vote), the 38 runoff rounds of 2026 checked against the electoral court (TSE) registry, the code that recomputes every table, and tests that lock selected published results. The text of the study is in `artigo/`, in Portuguese; the code, data columns and comments keep that language.
 
 ## What this contributes
@@ -57,7 +59,7 @@ This repository holds the data and the code behind a study of how accurate Brazi
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Terminal recording: python3 -I make_provenance.py --verify recomputes the seal and prints provenance verified with the chain hash; python3 -I run_all.py rebuilds the results, runs the 18 tests and verifies the seal again" src="assets/demo/verify-light.gif" width="760">
+  <img alt="Terminal recording: python3 -I make_provenance.py --verify recomputes the seal and prints provenance verified with the chain hash; python3 -I run_all.py rebuilds the results, runs the 27 tests and verifies the seal again" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -68,9 +70,9 @@ This repository holds the data and the code behind a study of how accurate Brazi
 | Data collected | 23 October 2026 (polls, and the TSE registry file of that day) and 23 December 2026 (official runoff result) |
 | 2026 runoff | 38 rounds of 17 pollsters in the aggregate; 40 rounds in the data (see Results) |
 | History | final presidential polls 1989 to 2022; 4,974 eligible late-campaign polls 2012 to 2022 |
-| Calculation | Python standard library only (3.11+); Pillow is optional, for the cover image |
+| Calculation | Python standard library only (3.11+); Pillow is optional, for the cover image; most scripts of the second article need `requirements-virada.txt` and large TSE files |
 | Seal | one SHA-256 chain over code, tests, input data and results (numbers normalized to six decimals) |
-| Tests | 18 sealed tests of selected published results (`tests/`); the README tests (`tests_readme/`) are outside the seal |
+| Tests | 27 sealed tests of selected published results (`tests/`); the README tests (`tests_readme/`) are outside the seal |
 | Licenses | code GPL-3.0-or-later; text, tables and figures CC-BY-4.0 |
 
 ## Quick start
@@ -85,9 +87,10 @@ python3 -m unittest discover -s tests_readme
 Expected final lines of the third command, `python3 -I run_all.py` (the hash is the `chain_hash` of `output/provenance.json`):
 
 ```text
-[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
-[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
-[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
+[ok] test_virada.py::test_origem
+[ok] test_virada.py::test_primeira_conta
+[ok] test_virada.py::test_urna_e_folha
+[ok] test_virada.py::test_comparecimento
 provenance verified: <chain_hash of output/provenance.json>
 ```
 
@@ -141,14 +144,14 @@ One SHA-256 chain seals the code, the tests, the declared input data, the result
 
 ```text
 codigo/        scripts (order in run_all.py)
-dados/         rounds and series (source URLs in the collected polls); externo/ = reduced TSE copies (rebuilt by codigo/reduz_tse.py) and Pindograma, unchanged except one column removed; both differ from their sources for privacy (docs/privacy-removals.md)
-resultados/    JSON/CSV outputs
+dados/         rounds, series (source URLs in the collected polls) and past runoffs summed from TSE files; externo/ = reduced TSE copies (rebuilt by codigo/reduz_tse.py) and Pindograma, unchanged except one column removed; both differ from their sources for privacy (docs/privacy-removals.md)
+resultados/    JSON, CSV, TSV and TXT outputs
 artigo/        technical version (artigo-v1.md, built from artigo-v1.src.md)
 site/          source of the site article and generated material (MDX, chart datasets, cover)
 tests/         published numbers as assertions (sealed)
 tests_readme/  README art and five-language README checked in part against the data (outside the seal)
 assets/        README art drawn by code (brand/) and the terminal recording (demo/)
-docs/          adr/ (decisions), community/ (translated guides)
+docs/          virada.md (calculations of the second article), adr/ (decisions), community/ (translated guides)
 output/        provenance seal
 ```
 
@@ -180,7 +183,7 @@ keeps its source licenses, see [`NOTICE`](NOTICE).
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```
