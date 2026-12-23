@@ -1,6 +1,6 @@
 # Hash chain
 
-chain_hash: `2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d` (58 arquivos)
+chain_hash: `5f85aa475978067dd1e4ed999ea5d74f23dd0005776bbd42641105dbba100a6f` (79 arquivos)
 
 | Arquivo | SHA-256 |
 | --- | --- |
@@ -9,6 +9,8 @@ chain_hash: `2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d` (
 | `codigo/calibra_sigma.py` | `307c1e760005ae7ff6f1b2e3a247ab752a3ebccff3c80686238f30b9c0db977f` |
 | `codigo/capa.py` | `88cf4e7958df19d84fecab4b4a5b277d9a13a313cc72cb62fb2ab7e6b7530a01` |
 | `codigo/confere_tse.py` | `be59f491b00f70c2b5bd4d1fcfc61d7ed174ae53be6be7a597bba1b51b3a0db4` |
+| `codigo/historico_tse_corrige_1998.py` | `8fcc2818f354f811cbb595df066c9094e74b4cd93d9600613a19011970cbcf4b` |
+| `codigo/historico_tse_extrai.py` | `5734a867a3b9cd64d559b3bf3e2747ffff9cf25a18e9fae565b44bc9e71684b4` |
 | `codigo/modelo_2t.py` | `bccf006bb071e16f108ff988dd0e7cab3f07e903d592b144f11a4efb92b9f51d` |
 | `codigo/placar.py` | `2bf4cfa97b1a60eae1e6f7f313b1c6c563882dcf9b7317754ea09b7171229fdc` |
 | `codigo/probabilidade.py` | `0b08484ad1cd90a36453321873ce56fcdb852eb3d51baee181c9e823a2dede31` |
@@ -21,6 +23,15 @@ chain_hash: `2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d` (
 | `codigo/tabelas_art10.py` | `7733623e0276e743b389f1a8fbfb8922ee815f9bb5d1c26eca08ee4afae1d39e` |
 | `codigo/transferencia.py` | `031b2e27fc7cbb6e495a8222e0bb39122ede394fae463cf8c8af18ca28a7be73` |
 | `codigo/vies.py` | `f7b1dba4fbf5d0a4e7d4c70f8ef7144a224567b81140d6377103c6d46b6c7b68` |
+| `codigo/virada_beneficios.py` | `c6ef2cee48abb38817998c6dd6c8c10881d25e076d2e2e01bdaed5cd2332e16c` |
+| `codigo/virada_comparecimento.py` | `a7ff76074139ef335a3b81606d93d1d0afbffa536018d4ffef70e58eb499018e` |
+| `codigo/virada_historica.py` | `d42ca4023e0a75846a1876e1a5614bd73d91325fa38dbf0c1e22be62c9285434` |
+| `codigo/virada_origem.py` | `f5ebeb0a9d7809463a962bd916d6be87a1ce3b3a5bfc7aeb48c2a6fa4e73ad3b` |
+| `codigo/virada_origem_base.py` | `31a48d98d28fbfbf85ced19904af9138609cdb46ad39cc3c11803bb152f50cdb` |
+| `codigo/virada_origem_primeira.py` | `070fb5293330a26b42e084a4a9541cfe28644e8938a57d6b029af3570e1b8295` |
+| `codigo/virada_reajuste.py` | `f6153e07f219652f58c37f9b3ba1b0ab254014b6d7b3a04542fe4288391bd524` |
+| `codigo/virada_secoes.py` | `a00d3dcbdd0d1883f9aaf88e6c656ef7cc2152127e15c44d0c4aa1567933f660` |
+| `codigo/virada_testes_secao.py` | `b50cf7d84df7e6a515d1615b0f4ad450eb2c72567f6d8e34b1865cd02e5bfa00` |
 | `dados/externo/pindograma_ranking_de_institutos/data/empresas_multiplos_cnpjs.csv` | `0a6e9965454198ea2c29dd97738ef0617e61c35ea468bd4131259565e020d807` |
 | `dados/externo/pindograma_ranking_de_institutos/data/nomes_empresas.csv` | `dfe4fbb204b6f2f900ae22621ee89a832cf942c306a20fa8d6337707a64aa152` |
 | `dados/externo/pindograma_ranking_de_institutos/data/polls/late_polls_2012_2014_2016_2018.csv` | `dce516b2c8dc1ca5953722cafae55d8a99ddb8b978fdfe7b8a0d63667ea00e23` |
@@ -38,6 +49,7 @@ chain_hash: `2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d` (
 | `dados/historico_erros.csv` | `a3d72114afd581ebc7373ca35a049573771628721e9d6f7ef7a148e796dd3828` |
 | `dados/historico_pesquisas_candidatos.csv` | `fe8a00f480435b52e14a0b0334a5fc4a8f05bd3ac7fafe38316460119eea383c` |
 | `dados/historico_resultados_oficiais.csv` | `341fd11d491bade3ab0408d0b67a6b0d8a5a203aaa5f5fed2baff6220d7fe618` |
+| `dados/historico_segundos_turnos.csv` | `004bee440a70dcffe9dbba639ecc6731f7b089157217c972f06f4cc11a879f85` |
 | `dados/resultado_2t_2026.json` | `ee51eac7745157d8ca57230c1eecb6fbc5efdb2de2eeb00d85ff6dd8cee7364a` |
 | `dados/rodadas_1t.csv` | `920f8cef76e62eb2dbb2550be22a5cd5cf68a1cc555f6eb54b1b5e252fda5fbe` |
 | `dados/rodadas_2t.ORIGINAL-agente.csv` | `d3d439ea9ec1767018b65186755bbae26b1eb5cdfc386518f5ae4dbc572a85de` |
@@ -56,9 +68,18 @@ chain_hash: `2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d` (
 | `resultados/vies_casa_por_ciclo.json` | `e2bdf1086288ae931a66244152cdbb9c503e22e26fd2cec6c22bee7552f92ee0` |
 | `resultados/vies_direcao_2012_2022.json` | `d2e4d70bdb6d08690cad2e59a0eca5838ab35a7d2f2a452c5fafd2c13826f68f` |
 | `resultados/vies_ligacao_2026.json` | `47206a3bb5a7126682cde603f6e4a4460d7bad932b073d1eaf54515ea437ed0e` |
-| `run_all.py` | `c4b6cda922c11c549c286efffdd66b5f59478c4aa753eabefb948b8cf9d1a26e` |
+| `resultados/virada_beneficios.txt` | `41b2b7ab05e2cec5699eda70fd81f973b671c048e40d615bf7132f7a1585797a` |
+| `resultados/virada_comparecimento.txt` | `7a98acbdba471959541f3a4db817d6f9ff69a5f660fcdf7fcf2a5e8603d75270` |
+| `resultados/virada_historica.json` | `799658af518399c71002a2db762fa9a6da3744be8d437aefb4e025429a282dae` |
+| `resultados/virada_origem.tsv` | `825b72671424e9a90c934cd5aa5ffb8d74fd57ae4a001ca345ed2bd7e7bb8d7c` |
+| `resultados/virada_origem_constante.tsv` | `e50b20700d438b752c7c1a35ac112862de051db5cbb3d52220157a893f475fbd` |
+| `resultados/virada_origem_primeira.txt` | `e283de53bfd90a349a60fcf6ecf27f6cb0fc34094fd8c46bfdccadd7d3a0c1bb` |
+| `resultados/virada_reajuste.txt` | `9c82d16186114674426fcef8517b208b38ecbb6a7db5f083434d57cc6a6b2138` |
+| `resultados/virada_testes_secao.txt` | `c1e256bee30c96529f44e7f51050f3c0387012abf51cce91f3caa78b29622fe1` |
+| `run_all.py` | `d6ab615480946d9f60208404c757985b3ff50901ac15aad771c1f03f086fcde3` |
 | `site/material/index.pt-br.mdx` | `469857f6b9ea87f6375a29ad7fd57f5dbe272ddaf5a571b31b0be2a7493e8c0c` |
 | `site/material/pesquisas-2026.data.ts` | `562245b9ac64b9bf7ff62c820d3125c00908253bf86aba4386f7307bda749e80` |
 | `tests/test_numeros_publicados.py` | `420221369dced0e996371d0813c0415d4d1f469e163a70284efda471dfe40f26` |
 | `tests/test_placar.py` | `33a082dd9fc616eedff87c469cc1dc4a8f8fc9677001268277876e12e1170d29` |
 | `tests/test_reduz_tse.py` | `273c18b7c0931da80466c77ceec1f831c98ea6585e10ace53bddb9e716eb4d5d` |
+| `tests/test_virada.py` | `d6a3cc317d07e675073d56ef36e9a01b3d73ad75915f0c1007ac94dad82bcb52` |

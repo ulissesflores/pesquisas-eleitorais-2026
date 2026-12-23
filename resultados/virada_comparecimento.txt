@@ -1,0 +1,54 @@
+--- 2022: 471855 seções, 6233 zonas
+país     margem de Lula  inclinação=+0.057 correlação=+0.041
+país     Lula            inclinação=+0.530 correlação=+0.511
+país     Bolsonaro       inclinação=+0.474 correlação=+0.449
+na zona  margem de Lula  inclinação=+0.161 correlação=+0.108
+na zona  Lula            inclinação=+0.533 correlação=+0.506
+na zona  Bolsonaro       inclinação=+0.372 correlação=+0.398
+décimo  comparecimento  margem de Lula
+     1           -4.51           -2.93
+     2           -1.82           -2.55
+     3           -0.96           -2.48
+     4           -0.33           -2.39
+     5           +0.16           -2.68
+     6           +0.67           -2.55
+     7           +1.17           -2.52
+     8           +1.73           -2.57
+     9           +2.46           -2.61
+    10           +4.07           -2.42
+outros recortes da margem de Lula
+zona só               471855 seções inclinação=+0.155 correlação=+0.106
+país, sem mudança     422154 seções inclinação=+0.071 correlação=+0.051
+na zona, sem mudança  422154 seções inclinação=+0.186 correlação=+0.124
+teste em nível, 2º turno: fatia de Lula nos válidos contra comparecimento
+país     inclinação=-0.243 correlação=-0.085
+na zona  inclinação=-0.141 correlação=-0.086
+seções com comparecimento de 99% ou mais: 3
+
+--- 2026: 498950 seções, 6241 zonas
+país     margem de Lula  inclinação=+0.171 correlação=+0.130
+país     Lula            inclinação=+0.614 correlação=+0.599
+país     Flávio          inclinação=+0.443 correlação=+0.492
+na zona  margem de Lula  inclinação=+0.161 correlação=+0.108
+na zona  Lula            inclinação=+0.520 correlação=+0.503
+na zona  Flávio          inclinação=+0.359 correlação=+0.404
+décimo  comparecimento  margem de Lula
+     1           -4.06           +3.51
+     2           -0.75           +3.91
+     3           +0.29           +3.84
+     4           +1.01           +3.83
+     5           +1.63           +3.87
+     6           +2.21           +3.92
+     7           +2.81           +4.08
+     8           +3.48           +4.26
+     9           +4.33           +4.56
+    10           +6.22           +5.53
+outros recortes da margem de Lula
+zona só               498950 seções inclinação=+0.172 correlação=+0.118
+país, sem mudança     443262 seções inclinação=+0.181 correlação=+0.139
+na zona, sem mudança  443262 seções inclinação=+0.169 correlação=+0.113
+teste em nível, 2º turno: fatia de Lula nos válidos contra comparecimento
+país     inclinação=+0.138 correlação=+0.047
+na zona  inclinação=-0.121 correlação=-0.069
+seções com comparecimento de 99% ou mais: 19
+

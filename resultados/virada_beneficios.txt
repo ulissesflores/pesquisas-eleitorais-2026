@@ -1,0 +1,24 @@
+sem par de nome: 14 [['GO', 'BOM JESUS'], ['MA', 'GOVERNADOR EDISON LOBÃO'], ['MG', 'BARÃO DE MONTE ALTO'], ['MG', 'DONA EUSÉBIA'], ['MG', 'SÃO THOMÉ DAS LETRAS'], ['MT', 'SANTO ANTÔNIO DO LEVERGER'], ['PA', 'ELDORADO DOS CARAJÁS'], ['PR', 'MUNHOZ DE MELLO'], ['RN', 'BOA SAÚDE'], ['RO', 'ALVORADA DO OESTE'], ['RO', 'ESPIGÃO DO OESTE'], ['RR', 'SÃO LUIZ'], ['SE', 'AMPARO DE SÃO FRANCISCO'], ['SP', 'SÃO LUÍS DO PARAITINGA']]
+municipios 5556 aptos cobertos 99.9%
+PBF total set 13.04 bi, out 15.06 bi, por familia 676 -> 781
+
+-- variacao da margem de Lula (pp dos validos), pesos=aptos, efeito fixo de UF, erro agrupado por UF
+dm ~ pb | R2 0.41 | pb=-0.0217 (0.0173)
+dm ~ pb xf1 xcury xrenan xcaiado xzema bn lp | R2 0.57 | pb=-0.0128 (0.0129) xf1=-0.0143 (0.0116) xcury=0.4757 (0.1109)
+dm ~ pb dt xf1 xcury xrenan xcaiado xzema bn lp | R2 0.57 | pb=-0.0111 (0.0115) dt=0.0277 (0.0582) xf1=-0.0137 (0.0108)
+g ~ pb xf1 xcury xrenan xcaiado xzema bn lp | R2 0.87 | pb=-0.0065 (0.0065) xf1=-0.0078 (0.0059) xcury=0.7456 (0.0563)
+dt ~ pb xf1 xcury xrenan xcaiado xzema bn lp | R2 0.69 | pb=-0.0613 (0.0109) xf1=-0.0209 (0.0073) xcury=-0.1899 (0.0923)
+-- 2022, mesma conta (governo era Bolsonaro)
+dm22 ~ pb | R2 0.65 | pb=0.0523 (0.0106)
+dm22 ~ pb s1p b1ps lp | R2 0.74 | pb=0.0083 (0.0069) s1p=0.0282 (0.0869) b1ps=-0.0563 (0.0903)
+-- diferenca do 2o turno 2026 - 2022
+d22 ~ pb | R2 0.43 | pb=-0.1096 (0.0128)
+d22 ~ pb p22 lp | R2 0.67 | pb=0.0214 (0.0144) p22=-0.0813 (0.0168) lp=0.8464 (0.1417)
+d1 ~ pb s1p lp | R2 0.63 | pb=0.0487 (0.0154) s1p=-0.0636 (0.0223) lp=0.8964 (0.1125)
+      mun  pbf_pct_pop  lula1  lula2  l22_1  l22_2  dl_mi  df_mi  outros1  dcomp  ganho  margem_mi
+q                                                                                                 
+1  1112.0         9.21  31.35  38.30  35.46  37.81   2.58   1.55     9.49   2.39   6.95       1.02
+2  1111.0        15.38  39.78  47.39  43.02  46.11   3.33   1.40     9.27   2.40   7.60       1.93
+3  1111.0        26.48  47.51  54.38  50.44  52.87   2.56   0.62     7.29   1.73   6.88       1.94
+4  1111.0        41.55  62.75  68.13  66.81  69.08   1.18   0.13     5.04   1.35   5.38       1.05
+5  1111.0        56.80  68.22  72.86  72.32  74.67   0.68  -0.02     4.05  -0.26   4.65       0.70

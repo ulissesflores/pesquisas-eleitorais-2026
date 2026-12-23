@@ -16,7 +16,7 @@
 ![קוד: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![טקסט ואיורים: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![בדיקות: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
+![בדיקות: 27](https://img.shields.io/badge/tests-27_passing-0f766e)
 ![ניתן לשחזור: שרשרת SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![סקרים שנאספו ב-2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -51,6 +51,8 @@
 המאמר, בפורטוגזית בלבד: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. הגרסה הטכנית, גם היא בפורטוגזית:
 [`artigo/artigo-v1.md`](artigo/artigo-v1.md).
 
+מאמר שני, על האופן שבו Lula הפך את התוצאה בין שני הסיבובים: <https://ulissesflores.com/he/artigos/virada-segundo-turno-2026>. איך לשחזר את החישובים שלו, בפורטוגזית: [`docs/virada.md`](docs/virada.md).
+
 המאגר הזה מכיל את הנתונים והקוד שמאחורי מחקר על דיוק הסקרים לנשיאות ברזיל, על הצד שאליו הם טועים ועל מה שהסקרים אמרו לפני הסיבוב השני של 2026: הסקרים האחרונים לנשיאות מ-1989 עד 2026, ‎4,974 תצפיות שעמדו בתנאי ההכללה של סקרי סוף קמפיין לנשיא, למושל ולראש עיר מ-2012 עד 2022 (סיבוב ראשון עד 21 ימים וסיבוב שני עד 14 ימים לפני ההצבעה), ‎38 סבבי הסיבוב השני של 2026 שנבדקו מול מרשם בית הדין העליון לבחירות (TSE), הקוד שמחשב מחדש כל טבלה ובדיקות המוודאות שתוצאות נבחרות שפורסמו נשארות ללא שינוי. טקסט המחקר נמצא ב-`artigo/`, בפורטוגזית; הקוד, עמודות הנתונים וההערות נשארים בשפה הזו.
 
 ## מה המאגר תורם
@@ -75,7 +77,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="הקלטת מסוף: python3 -I make_provenance.py --verify מחשב מחדש את החותם ומדפיס provenance verified עם ערך הגיבוב של השרשרת; python3 -I run_all.py מפיק מחדש את התוצאות, מריץ את 18 הבדיקות ומאמת שוב את החותם" src="assets/demo/verify-light.gif" width="760">
+  <img alt="הקלטת מסוף: python3 -I make_provenance.py --verify מחשב מחדש את החותם ומדפיס provenance verified עם ערך הגיבוב של השרשרת; python3 -I run_all.py מפיק מחדש את התוצאות, מריץ את 27 הבדיקות ומאמת שוב את החותם" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -88,9 +90,9 @@
 | נתונים שנאספו | 23 באוקטובר 2026 (הסקרים וקובץ הרישום של ה-TSE מאותו יום) ו-23 בדצמבר 2026 (התוצאה הרשמית של הסיבוב השני) |
 | הסיבוב השני של 2026 | ‎38 סבבים של ‎17 מכונים בניתוח המצרפי; ‎40 סבבים בנתונים (ראו תוצאות) |
 | היסטוריה | סקרים אחרונים לנשיאות מ-1989 עד 2022; ‎4,974 סקרי סוף קמפיין שעמדו בתנאי ההכללה מ-2012 עד 2022 |
-| חישוב | הספרייה הסטנדרטית של Python בלבד (גרסה 3.11 ומעלה); Pillow אופציונלי, לתמונת השער |
+| חישוב | הספרייה הסטנדרטית של Python בלבד (גרסה 3.11 ומעלה); Pillow אופציונלי, לתמונת השער; רוב הסקריפטים של המאמר השני דורשים את `requirements-virada.txt` ואת הקבצים הגדולים של TSE |
 | חותם | שרשרת SHA-256 אחת על קוד, בדיקות, נתוני קלט ותוצאות (מספרים מנורמלים לשש ספרות אחרי הנקודה) |
-| בדיקות | 18 בדיקות חתומות של תוצאות מפורסמות נבחרות (`tests/`); בדיקות ה-README (`tests_readme/`) מחוץ לחותם |
+| בדיקות | 27 בדיקות חתומות של תוצאות מפורסמות נבחרות (`tests/`); בדיקות ה-README (`tests_readme/`) מחוץ לחותם |
 | רישיונות | קוד GPL-3.0-or-later; טקסט, טבלאות ואיורים CC-BY-4.0 |
 
 ## התחלה מהירה
@@ -111,9 +113,10 @@ python3 -m unittest discover -s tests_readme
 </div>
 
 ```text
-[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
-[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
-[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
+[ok] test_virada.py::test_origem
+[ok] test_virada.py::test_primeira_conta
+[ok] test_virada.py::test_urna_e_folha
+[ok] test_virada.py::test_comparecimento
 provenance verified: <chain_hash>
 ```
 
@@ -175,14 +178,14 @@ python3 -I make_provenance.py --verify
 
 ```text
 codigo/        סקריפטים; הסדר מוגדר בקובץ run_all.py
-dados/         סבבים וסדרות (כתובות מקור בסקרים שנאספו); externo/ = עותקים מצומצמים של TSE (נבנים מחדש ב-codigo/reduz_tse.py) ו-Pindograma, ללא שינוי מלבד עמודה אחת שהוסרה; שניהם שונים ממקורם מטעמי פרטיות (docs/privacy-removals.md)
-resultados/    פלטי JSON/CSV
+dados/         סבבים, סדרות (כתובות מקור בסקרים שנאספו) וסיבובים שניים קודמים, מסוכמים מקובצי TSE; externo/ = עותקים מצומצמים של TSE (נבנים מחדש ב-codigo/reduz_tse.py) ו-Pindograma, ללא שינוי מלבד עמודה אחת שהוסרה; שניהם שונים ממקורם מטעמי פרטיות (docs/privacy-removals.md)
+resultados/    פלטי JSON, CSV, TSV ו-TXT
 artigo/        הגרסה הטכנית artigo-v1.md, נבנית מ-artigo-v1.src.md
 site/          מקור מאמר האתר וחומר שנוצר (MDX, מערכי נתונים לתרשימים, תמונת שער)
 tests/         המספרים שפורסמו כקביעות (חתום)
 tests_readme/  איורי ה-README וה-README בחמש שפות, נבדקים חלקית מול הנתונים (מחוץ לחותם)
 assets/        איורי ה-README שמצוירים בקוד (brand/) והקלטת המסוף (demo/)
-docs/          adr/ (החלטות), community/ (מדריכים מתורגמים)
+docs/          virada.md (החישובים של המאמר השני), adr/ (החלטות), community/ (מדריכים מתורגמים)
 output/        חותם עקיבות ושלמות
 ```
 
@@ -221,7 +224,7 @@ output/        חותם עקיבות ושלמות
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```

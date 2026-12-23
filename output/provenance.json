@@ -1,6 +1,6 @@
 {
- "chain_hash": "2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d",
- "n_arquivos": 58,
+ "chain_hash": "5f85aa475978067dd1e4ed999ea5d74f23dd0005776bbd42641105dbba100a6f",
+ "n_arquivos": 79,
  "arquivos": [
   {
    "arquivo": "artigo/artigo-v1.md",
@@ -21,6 +21,14 @@
   {
    "arquivo": "codigo/confere_tse.py",
    "sha256": "be59f491b00f70c2b5bd4d1fcfc61d7ed174ae53be6be7a597bba1b51b3a0db4"
+  },
+  {
+   "arquivo": "codigo/historico_tse_corrige_1998.py",
+   "sha256": "8fcc2818f354f811cbb595df066c9094e74b4cd93d9600613a19011970cbcf4b"
+  },
+  {
+   "arquivo": "codigo/historico_tse_extrai.py",
+   "sha256": "5734a867a3b9cd64d559b3bf3e2747ffff9cf25a18e9fae565b44bc9e71684b4"
   },
   {
    "arquivo": "codigo/modelo_2t.py",
@@ -69,6 +77,42 @@
   {
    "arquivo": "codigo/vies.py",
    "sha256": "f7b1dba4fbf5d0a4e7d4c70f8ef7144a224567b81140d6377103c6d46b6c7b68"
+  },
+  {
+   "arquivo": "codigo/virada_beneficios.py",
+   "sha256": "c6ef2cee48abb38817998c6dd6c8c10881d25e076d2e2e01bdaed5cd2332e16c"
+  },
+  {
+   "arquivo": "codigo/virada_comparecimento.py",
+   "sha256": "a7ff76074139ef335a3b81606d93d1d0afbffa536018d4ffef70e58eb499018e"
+  },
+  {
+   "arquivo": "codigo/virada_historica.py",
+   "sha256": "d42ca4023e0a75846a1876e1a5614bd73d91325fa38dbf0c1e22be62c9285434"
+  },
+  {
+   "arquivo": "codigo/virada_origem.py",
+   "sha256": "f5ebeb0a9d7809463a962bd916d6be87a1ce3b3a5bfc7aeb48c2a6fa4e73ad3b"
+  },
+  {
+   "arquivo": "codigo/virada_origem_base.py",
+   "sha256": "31a48d98d28fbfbf85ced19904af9138609cdb46ad39cc3c11803bb152f50cdb"
+  },
+  {
+   "arquivo": "codigo/virada_origem_primeira.py",
+   "sha256": "070fb5293330a26b42e084a4a9541cfe28644e8938a57d6b029af3570e1b8295"
+  },
+  {
+   "arquivo": "codigo/virada_reajuste.py",
+   "sha256": "f6153e07f219652f58c37f9b3ba1b0ab254014b6d7b3a04542fe4288391bd524"
+  },
+  {
+   "arquivo": "codigo/virada_secoes.py",
+   "sha256": "a00d3dcbdd0d1883f9aaf88e6c656ef7cc2152127e15c44d0c4aa1567933f660"
+  },
+  {
+   "arquivo": "codigo/virada_testes_secao.py",
+   "sha256": "b50cf7d84df7e6a515d1615b0f4ad450eb2c72567f6d8e34b1865cd02e5bfa00"
   },
   {
    "arquivo": "dados/externo/pindograma_ranking_de_institutos/data/empresas_multiplos_cnpjs.csv",
@@ -137,6 +181,10 @@
   {
    "arquivo": "dados/historico_resultados_oficiais.csv",
    "sha256": "341fd11d491bade3ab0408d0b67a6b0d8a5a203aaa5f5fed2baff6220d7fe618"
+  },
+  {
+   "arquivo": "dados/historico_segundos_turnos.csv",
+   "sha256": "004bee440a70dcffe9dbba639ecc6731f7b089157217c972f06f4cc11a879f85"
   },
   {
    "arquivo": "dados/resultado_2t_2026.json",
@@ -211,8 +259,40 @@
    "sha256": "47206a3bb5a7126682cde603f6e4a4460d7bad932b073d1eaf54515ea437ed0e"
   },
   {
+   "arquivo": "resultados/virada_beneficios.txt",
+   "sha256": "41b2b7ab05e2cec5699eda70fd81f973b671c048e40d615bf7132f7a1585797a"
+  },
+  {
+   "arquivo": "resultados/virada_comparecimento.txt",
+   "sha256": "7a98acbdba471959541f3a4db817d6f9ff69a5f660fcdf7fcf2a5e8603d75270"
+  },
+  {
+   "arquivo": "resultados/virada_historica.json",
+   "sha256": "799658af518399c71002a2db762fa9a6da3744be8d437aefb4e025429a282dae"
+  },
+  {
+   "arquivo": "resultados/virada_origem.tsv",
+   "sha256": "825b72671424e9a90c934cd5aa5ffb8d74fd57ae4a001ca345ed2bd7e7bb8d7c"
+  },
+  {
+   "arquivo": "resultados/virada_origem_constante.tsv",
+   "sha256": "e50b20700d438b752c7c1a35ac112862de051db5cbb3d52220157a893f475fbd"
+  },
+  {
+   "arquivo": "resultados/virada_origem_primeira.txt",
+   "sha256": "e283de53bfd90a349a60fcf6ecf27f6cb0fc34094fd8c46bfdccadd7d3a0c1bb"
+  },
+  {
+   "arquivo": "resultados/virada_reajuste.txt",
+   "sha256": "9c82d16186114674426fcef8517b208b38ecbb6a7db5f083434d57cc6a6b2138"
+  },
+  {
+   "arquivo": "resultados/virada_testes_secao.txt",
+   "sha256": "c1e256bee30c96529f44e7f51050f3c0387012abf51cce91f3caa78b29622fe1"
+  },
+  {
    "arquivo": "run_all.py",
-   "sha256": "c4b6cda922c11c549c286efffdd66b5f59478c4aa753eabefb948b8cf9d1a26e"
+   "sha256": "d6ab615480946d9f60208404c757985b3ff50901ac15aad771c1f03f086fcde3"
   },
   {
    "arquivo": "site/material/index.pt-br.mdx",
@@ -233,6 +313,10 @@
   {
    "arquivo": "tests/test_reduz_tse.py",
    "sha256": "273c18b7c0931da80466c77ceec1f831c98ea6585e10ace53bddb9e716eb4d5d"
+  },
+  {
+   "arquivo": "tests/test_virada.py",
+   "sha256": "d6a3cc317d07e675073d56ef36e9a01b3d73ad75915f0c1007ac94dad82bcb52"
   }
  ]
 }

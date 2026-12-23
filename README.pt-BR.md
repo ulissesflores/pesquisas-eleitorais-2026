@@ -12,7 +12,7 @@
 ![código: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![texto e figuras: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![testes: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
+![testes: 27](https://img.shields.io/badge/tests-27_passing-0f766e)
 ![reprodutível: cadeia SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![pesquisas coletadas em 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -39,6 +39,8 @@
 Artigo, só em português: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Versão técnica, também em português:
 [`artigo/artigo-v1.md`](artigo/artigo-v1.md).
 
+Segundo artigo, sobre como Lula virou a disputa entre os dois turnos: <https://ulissesflores.com/artigos/virada-segundo-turno-2026>. Como refazer as contas dele: [`docs/virada.md`](docs/virada.md).
+
 Este repositório guarda os dados e o código de um estudo sobre a acurácia das pesquisas presidenciais brasileiras, o lado para o qual elas erram e o que as pesquisas diziam antes do segundo turno de 2026: as pesquisas finais presidenciais de 1989 a 2026, 4.974 observações elegíveis de pesquisas de fim de campanha de presidente, governador e prefeito de 2012 a 2022 (primeiro turno até 21 dias e segundo turno até 14 dias antes do voto), as 38 rodadas do segundo turno de 2026 conferidas no registro do Tribunal Superior Eleitoral (TSE), o código que recalcula cada tabela e testes que conferem resultados publicados selecionados. O texto do estudo está em `artigo/`.
 
 ## O que este repositório acrescenta
@@ -57,7 +59,7 @@ Este repositório guarda os dados e o código de um estudo sobre a acurácia das
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Gravação de terminal: python3 -I make_provenance.py --verify recalcula o selo e mostra provenance verified com o hash da cadeia; python3 -I run_all.py reproduz os resultados, roda os 18 testes e confere o selo de novo" src="assets/demo/verify-light.gif" width="760">
+  <img alt="Gravação de terminal: python3 -I make_provenance.py --verify recalcula o selo e mostra provenance verified com o hash da cadeia; python3 -I run_all.py reproduz os resultados, roda os 27 testes e confere o selo de novo" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -68,9 +70,9 @@ Este repositório guarda os dados e o código de um estudo sobre a acurácia das
 | Dados coletados | 23 de outubro de 2026 (pesquisas e o arquivo de registro do TSE daquele dia) e 23 de dezembro de 2026 (resultado oficial do segundo turno) |
 | Segundo turno de 2026 | 38 rodadas de 17 institutos no agregado; 40 rodadas nos dados (ver Resultados) |
 | História | pesquisas finais presidenciais de 1989 a 2022; 4.974 pesquisas elegíveis de fim de campanha de 2012 a 2022 |
-| Cálculo | só a biblioteca padrão do Python (3.11+); o Pillow é opcional, para a imagem de capa |
+| Cálculo | só a biblioteca padrão do Python (3.11+); o Pillow é opcional, para a imagem de capa; a maioria dos roteiros do segundo artigo pede `requirements-virada.txt` e arquivos grandes do TSE |
 | Selo | uma cadeia SHA-256 sobre código, testes, dados de entrada e resultados (números normalizados para seis casas decimais) |
-| Testes | 18 testes selados que conferem resultados publicados selecionados (`tests/`); os testes do README (`tests_readme/`) ficam fora do selo |
+| Testes | 27 testes selados que conferem resultados publicados selecionados (`tests/`); os testes do README (`tests_readme/`) ficam fora do selo |
 | Licenças | código GPL-3.0-or-later; texto, tabelas e figuras CC-BY-4.0 |
 
 ## Início rápido
@@ -85,9 +87,10 @@ python3 -m unittest discover -s tests_readme
 Últimas linhas esperadas do terceiro comando, `python3 -I run_all.py` (o hash é o `chain_hash` de `output/provenance.json`):
 
 ```text
-[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
-[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
-[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
+[ok] test_virada.py::test_origem
+[ok] test_virada.py::test_primeira_conta
+[ok] test_virada.py::test_urna_e_folha
+[ok] test_virada.py::test_comparecimento
 provenance verified: <chain_hash de output/provenance.json>
 ```
 
@@ -141,14 +144,14 @@ Uma cadeia SHA-256 sela o código, os testes, os dados de entrada declarados, os
 
 ```text
 codigo/        scripts (ordem em run_all.py)
-dados/         rodadas e séries (URLs de fonte nas pesquisas coletadas); externo/ = cópias reduzidas do TSE (refeitas por codigo/reduz_tse.py) e Pindograma, sem alteração exceto uma coluna retirada; ambos diferem da fonte por privacidade (docs/privacy-removals.md)
-resultados/    saídas JSON/CSV
+dados/         rodadas, séries (URLs de fonte nas pesquisas coletadas) e segundos turnos anteriores, somados dos arquivos do TSE; externo/ = cópias reduzidas do TSE (refeitas por codigo/reduz_tse.py) e Pindograma, sem alteração exceto uma coluna retirada; ambos diferem da fonte por privacidade (docs/privacy-removals.md)
+resultados/    saídas JSON, CSV, TSV e TXT
 artigo/        versão técnica (artigo-v1.md, montada de artigo-v1.src.md)
 site/          fonte do artigo do site e material gerado (MDX, datasets dos gráficos, capa)
 tests/         números publicados como asserções (selado)
 tests_readme/  arte do README e README em cinco idiomas conferidos em parte com o dado (fora do selo)
 assets/        arte do README desenhada por código (brand/) e gravação de terminal (demo/)
-docs/          adr/ (decisões), community/ (guias traduzidos)
+docs/          virada.md (contas do segundo artigo), adr/ (decisões), community/ (guias traduzidos)
 output/        selo de proveniência
 ```
 
@@ -180,7 +183,7 @@ mantêm as licenças de origem, veja o [`NOTICE`](NOTICE).
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.2.0},
+  version = {0.3.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```
