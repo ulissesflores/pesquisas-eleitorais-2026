@@ -1,6 +1,6 @@
 {
- "chain_hash": "7718083718e431f07f276f4f29571365ee87e0ebdedfbe9fe316bf9d9521df1e",
- "n_arquivos": 54,
+ "chain_hash": "2f826c9f57701556bb1a989fd118500c3f9f627cdeaae178c499bf2286a8939d",
+ "n_arquivos": 58,
  "arquivos": [
   {
    "arquivo": "artigo/artigo-v1.md",
@@ -25,6 +25,10 @@
   {
    "arquivo": "codigo/modelo_2t.py",
    "sha256": "bccf006bb071e16f108ff988dd0e7cab3f07e903d592b144f11a4efb92b9f51d"
+  },
+  {
+   "arquivo": "codigo/placar.py",
+   "sha256": "2bf4cfa97b1a60eae1e6f7f313b1c6c563882dcf9b7317754ea09b7171229fdc"
   },
   {
    "arquivo": "codigo/probabilidade.py",
@@ -135,6 +139,10 @@
    "sha256": "341fd11d491bade3ab0408d0b67a6b0d8a5a203aaa5f5fed2baff6220d7fe618"
   },
   {
+   "arquivo": "dados/resultado_2t_2026.json",
+   "sha256": "ee51eac7745157d8ca57230c1eecb6fbc5efdb2de2eeb00d85ff6dd8cee7364a"
+  },
+  {
    "arquivo": "dados/rodadas_1t.csv",
    "sha256": "920f8cef76e62eb2dbb2550be22a5cd5cf68a1cc555f6eb54b1b5e252fda5fbe"
   },
@@ -171,6 +179,10 @@
    "sha256": "5bd3ee34498f01d1aaed3d0cc86ee8ede6387baa1fc5916eca9343b4c68394c3"
   },
   {
+   "arquivo": "resultados/placar.json",
+   "sha256": "9b79c06b9a086ac77a572441e78b2dcb5db69dabcf3baa684235b60519db95a4"
+  },
+  {
    "arquivo": "resultados/probabilidade.json",
    "sha256": "c69e99e60b26620ad787f2d843f6932de9a96e01c11419165213cea6f78daa8a"
   },
@@ -200,7 +212,7 @@
   },
   {
    "arquivo": "run_all.py",
-   "sha256": "603a00e8648a438fc43c80bedc2388db0c8310b71ae1351d4d9fe57e8eec0489"
+   "sha256": "c4b6cda922c11c549c286efffdd66b5f59478c4aa753eabefb948b8cf9d1a26e"
   },
   {
    "arquivo": "site/material/index.pt-br.mdx",
@@ -213,6 +225,10 @@
   {
    "arquivo": "tests/test_numeros_publicados.py",
    "sha256": "420221369dced0e996371d0813c0415d4d1f469e163a70284efda471dfe40f26"
+  },
+  {
+   "arquivo": "tests/test_placar.py",
+   "sha256": "33a082dd9fc616eedff87c469cc1dc4a8f8fc9677001268277876e12e1170d29"
   },
   {
    "arquivo": "tests/test_reduz_tse.py",

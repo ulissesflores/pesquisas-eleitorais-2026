@@ -5,7 +5,7 @@
   <img alt="pesquisas-eleitorais-2026: Istantanea 23 ott 2026: mediana 51,0%, probabilità 77% (modello) per Flávio. La media dei sondaggi ha sottostimato la destra in 6 primi turni su 6." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
-**La media dei sondaggi finali ha sottostimato la destra al primo turno nelle sei elezioni dal 2002 al 2022; al ballottaggio l'errore è stato piccolo e di segno variabile. L'istantanea del ballottaggio del 23 ottobre 2026 (51,0% per Flávio Bolsonaro, 77% di probabilità secondo il modello) è stata registrata prima del voto; questo repository non ha il risultato.**
+**La media dei sondaggi finali ha sottostimato la destra al primo turno nelle sei elezioni dal 2002 al 2022; al ballottaggio di quegli anni l'errore tipico è stato di 1,25 punti e il maggiore di 2,5, nel 2002. La direzione dell'errore è variata da un'elezione all'altra. Il 23 ottobre 2026, due giorni prima del ballottaggio, la mediana dei sondaggi dava a Flávio Bolsonaro il 51,0% dei voti validi, e il modello il 77% di probabilità di vittoria. Lula ha vinto con il 51,79%. Delle sette previsioni registrate, una si è avverata, una si è avverata in parte e cinque non si sono avverate.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
@@ -14,7 +14,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![test: 10](https://img.shields.io/badge/tests-10_passing-0f766e)
 ![riproducibile: catena SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
-![dati raccolti il 2026-10-23](https://img.shields.io/badge/data%20collected-2026--10--23-c2410c)
+![sondaggi raccolti il 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
 
 </div>
@@ -25,16 +25,15 @@
 > l'errore storico delle medie dei sondaggi finali nei sei ballottaggi presidenziali dal 2002 al 2022 (1,25 punti
 > percentuali), il modello gli attribuiva il 77% di probabilità di vittoria con le ipotesi centrali (dal 55% al
 > 79% tra gli scenari del modello centrale senza correzione di bias): favorito, con molta incertezza. Al primo turno, la
-> media dei sondaggi finali ha sottostimato il candidato di destra in tutte e sei le elezioni dal 2002 al 2022, e tutti i
-> 12 sondaggi finali del 2026 sono rimasti sotto la percentuale ufficiale di voti validi di Flávio; al ballottaggio,
+> media dei sondaggi finali ha sottostimato il candidato di destra in tutte e sei le elezioni dal 2002 al 2022; al ballottaggio,
 > l'errore storico medio è stato di −0,30 punti percentuali (errore standard 0,54, 4 elezioni su 6 con
 > segno negativo), senza prove conclusive di un bias direzionale.
 
 > [!WARNING]
-> **Una fotografia datata, non la lettura di oggi.** Tutto ciò che si dice del ballottaggio del 2026 è lo stato dei sondaggi il
-> 23 ottobre 2026. Questo repository è stato creato in quella data, prima del voto, e non misura il risultato: il verdetto delle
-> sette previsioni registrate resta vuoto in [`PREREGISTRATION.md`](PREREGISTRATION.md). La storia e il confronto tra istituti non
-> dipendono da quella data.
+> **Una fotografia datata, non la lettura di oggi.** La previsione originale per il ballottaggio del 2026 riflette i sondaggi disponibili il
+> 23 ottobre 2026. Questo repository è stato creato in quella data, prima del voto, e la previsione originale è rimasta invariata: il risultato e la verifica
+> delle sette previsioni sono in [`PREREGISTRATION.md`](PREREGISTRATION.md). L'analisi storica e il confronto
+> tra istituti fino al 2022 non dipendono da quella data.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
@@ -70,7 +69,7 @@ Questo repository contiene i dati e il codice di uno studio sull'accuratezza dei
 
 | | |
 |---|---|
-| Dati raccolti | 23 ottobre 2026 (sondaggi e il file di registro del TSE di quel giorno) |
+| Dati raccolti | 23 ottobre 2026 (sondaggi e il file di registro del TSE di quel giorno) e 23 dicembre 2026 (risultato ufficiale del ballottaggio) |
 | Ballottaggio 2026 | 38 rilevazioni di 17 istituti nell'aggregato; 40 rilevazioni nei dati (vedi Risultati) |
 | Storia | sondaggi finali presidenziali dal 1989 al 2022; 4.974 sondaggi ammissibili di fine campagna dal 2012 al 2022 |
 | Calcolo | solo la libreria standard di Python (3.11+); Pillow è facoltativo, per l'immagine di copertina |
@@ -98,13 +97,13 @@ provenance verified: <chain_hash di output/provenance.json>
 
 ## Risultati
 
-Il ballottaggio, come istantanea del 23 ottobre 2026 (il repository non ha il risultato):
+Il ballottaggio, come istantanea del 23 ottobre 2026 (prima del risultato):
 
 | Domanda | Risposta |
 |---|---|
 | Centro del ballottaggio | 51,0% Flávio contro 49,0% Lula: la mediana dell'ultimo sondaggio ammissibile raccolto per ciascuno dei 17 istituti (la mediana di tutte le 38 rilevazioni è 51,1%) |
 | Probabilità di vittoria di Flávio secondo il modello | 77%: l'errore storico delle medie dei sondaggi svolti nei sette giorni precedenti il voto (1,25 punti) combinato con l'incertezza bootstrap della mediana (1,26 punti in tutto), t di Student con 6 gradi di libertà, senza correzione di bias; 69% solo con gli 8 istituti che hanno 20 o più sondaggi finali nel 2012-2022; 55% se il calo di inizio ottobre fosse continuato; dal 92% al 62% per altre scale di errore (da 0,7 a 3,3 punti) |
-| Il primo turno del 2026 ha sottostimato Flávio? | Tutti i 12 sondaggi finali lo registravano sotto la percentuale ufficiale di voti validi, 10 di essi per più di mezzo punto (due con uno scarto massimo di 0,03 punti; uno di questi, Palver, ha pubblicato percentuali sul totale dei voti, non sui voti validi). Errore medio della sua percentuale tra i due candidati principali: −1,89 punti; della sua percentuale registrata: −3,57 punti. Gli errori di Lula sono misti: 5 sotto e 4 sopra di oltre mezzo punto, 3 entro mezzo punto |
+| I sondaggi finali del primo turno del 2026 hanno sottostimato Flávio? | Dei 12 sondaggi finali, 11 permettono un confronto diretto, e tutti gli 11 gli attribuivano meno della percentuale ufficiale di voti validi: 10 per più di mezzo punto, Veritá per 0,03, entro l'arrotondamento. Palver ha pubblicato percentuali sul totale dei voti, non sui voti validi. Errore medio della sua percentuale tra i due candidati principali, nei 12: −1,89 punti (−2,17 senza Palver); della sua percentuale di voti validi, negli 11: −3,89 punti. Gli stessi 11 hanno sbagliato su Lula nei due sensi: 4 sotto e 4 sopra di oltre mezzo punto, 3 entro mezzo punto |
 | Il ballottaggio ripete l'errore del primo turno? | Non nei dati storici: correlazione −0,61 tra i due errori (n = 6) |
 | L'accuratezza passata prevede quella futura? | Poco: Spearman da 0,06 a 0,38 sull'errore relativo del margine |
 | Qualche istituto sbaglia sempre dalla stessa parte? | Emergono alcuni indizi, nessuno conclusivo; analisi esplorativa su 12 istituti selezionati: rispetto ai concorrenti, Veritá si è inclinato verso il PT in 0 cicli elettorali su 5 e Paraná in 0 su 4 |
@@ -121,13 +120,13 @@ sottostimato; sondaggi fino a 7 giorni prima del voto; il grafico qui sopra rapp
 | 2018 | −5,71 | 0,97 |
 | 2022 | −3,29 | −0,04 |
 
-Delle 40 rilevazioni in `dados/rodadas_2t.csv`, 38 entrano nell'aggregato. Una rilevazione di Alfa Inteligencia (registro BR-08496/2026) è esclusa perché il rapporto gli attribuisce 2.700 interviste mentre il registro del TSE dice 1.200, e 2.700 è la dimensione del campione di un'altra registrazione; una rilevazione di CNT/MDA del 2 ottobre è esclusa perché le sue percentuali non hanno potuto essere confermate nella fonte. Piccole differenze di campione tra rapporto e registro restano in 5 rilevazioni dell'aggregato.
+Delle 40 rilevazioni in `dados/rodadas_2t.csv`, 38 entrano nell'aggregato. Una rilevazione di Alfa Inteligencia (registro BR-08496/2026) è esclusa perché il rapporto le attribuisce 2.700 interviste mentre il registro del TSE dice 1.200, e 2.700 è la dimensione del campione di un'altra registrazione; una rilevazione di CNT/MDA del 2 ottobre è esclusa perché le sue percentuali non hanno potuto essere confermate nella fonte. Piccole differenze di campione tra rapporto e registro restano in 5 rilevazioni dell'aggregato.
 
 ## Che cosa si afferma e che cosa no
 
 | Affermato (e testato) | Non affermato |
 |---|---|
-| I numeri delle tabelle, ricalcolabili a partire da `dados/` | Il risultato del ballottaggio del 2026: il repository non lo ha, e il verdetto delle previsioni registrate è vuoto |
+| I numeri delle tabelle, ricalcolabili a partire da `dados/` | Che le previsioni si siano avverate: cinque su sette non si sono avverate, e gli ultimi sondaggi di tutti e 17 gli istituti disponibili al 23 ottobre 2026 hanno sovrastimato la quota di voti validi di Flávio (classificazione di dicembre in [`PREREGISTRATION.md`](PREREGISTRATION.md); risultati numerici in `resultados/placar.json`, calcolati da `codigo/placar.py`) |
 | La calibrazione storica dell'errore, da sei ballottaggi presidenziali | Che il 77% sia una frequenza di lungo periodo: è una congettura implicata dal modello, da sei elezioni, costruita sull'errore delle medie dei sondaggi svolti nei sette giorni precedenti il voto e applicata a una mediana degli ultimi sondaggi, ed è la lettura del 23 ottobre 2026, non quella di oggi |
 | Nessuno schema direzionale conclusivo tra i 12 istituti valutati per ciclo elettorale | L'assenza di bias in qualsiasi istituto: non rigettare un'ipotesi nulla non la dimostra, e non tutti gli istituti sono stati testati |
 | Le percentuali raccolte il 23 ottobre 2026 e il file del TSE di quel giorno sono prove conservate senza modifiche | Che i sondaggi possano essere raccolti di nuovo: i rapporti cambiano e il TSE rigenera il file ogni giorno (vedi [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |
@@ -182,7 +181,7 @@ mantengono le licenze di origine, vedi il [`NOTICE`](NOTICE).
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```
@@ -196,3 +195,7 @@ Questa versione non ha un DOI. Metadati leggibili da macchina: [`CITATION.cff`](
 - Shirani-Mehr, H., Rothschild, D., Goel, S., & Gelman, A. (2018). Disentangling bias and variance in election polls. *Journal of the American Statistical Association, 113*(522), 607-614. <https://doi.org/10.1080/01621459.2018.1448823>
 - Jennings, W., & Wlezien, C. (2018). Election polling errors across time and space. *Nature Human Behaviour, 2*(4), 276-283. <https://doi.org/10.1038/s41562-018-0315-6>
 - Pindograma (2024). Ranking de institutos de pesquisa. <https://github.com/pindograma/ranking_de_institutos>
+
+---
+
+**Correzione, 2026-12-23.** La tabella dei risultati contava tutti i 12 sondaggi finali del primo turno sotto la percentuale ufficiale di Flávio. Le percentuali di Palver sono sul totale dei voti, non sui voti validi: solo gli altri 11 si confrontano direttamente. L'errore medio, −3,57 con le basi mescolate, ora è −3,89. La versione tecnica sigillata, [`artigo/artigo-v1.md`](artigo/artigo-v1.md), mantiene il conteggio precedente.

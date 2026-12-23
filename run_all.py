@@ -15,7 +15,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent
 # ordem de dependência: cada etapa lê o que as anteriores gravaram em resultados/
 ETAPAS = ["confere_tse", "ranking", "calibra_sigma", "acuracia_1t_2026", "modelo_2t", "vies", "probabilidade",
-          "ranking_presidencial", "transferencia", "tabelas", "site_charts", "site_mdx"]
+          "ranking_presidencial", "transferencia", "placar", "tabelas", "site_charts", "site_mdx"]
 
 
 def rodar_etapas():

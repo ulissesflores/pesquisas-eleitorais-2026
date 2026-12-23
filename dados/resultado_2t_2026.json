@@ -1,0 +1,16 @@
+{
+ "fonte": "https://resultados.tse.jus.br/oficial/ele2026/6258/dados/br/br-c0001-e006258-u.json",
+ "sha256_do_original": "67fae708b0c7977fc9847d36100c63313621bff971178c48f2da99969707c263",
+ "baixado_em": "2026-12-23T02:24:10-03:00",
+ "gerado_pelo_tse": "25/10/2026 23:27:02",
+ "eleicao": "6258",
+ "turno": "2",
+ "totalizacao_final": true,
+ "secoes_totalizadas_pct": "100,00",
+ "votos_flavio": 59826041,
+ "votos_lula": 64256232,
+ "votos_validos": 124082273,
+ "votos_brancos": 1430496,
+ "votos_nulos": 2723305,
+ "abstencao_pct": "19,22"
+}

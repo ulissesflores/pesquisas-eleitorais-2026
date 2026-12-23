@@ -5,7 +5,7 @@
   <img alt="pesquisas-eleitorais-2026: Snapshot of 23 Oct 2026: 51.0% median, 77% model chance for Flávio in the runoff. The poll average underestimated the right in 6 of 6 first rounds." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**The average of the final polls underestimated the right in the first round of all six elections from 2002 to 2022; in the runoff the error was small and of mixed sign. The runoff snapshot of 23 October 2026 (51.0% for Flávio Bolsonaro, a 77% model chance) was recorded before the vote; this repository does not hold the result.**
+**The average of the final polls underestimated the right in the first round of all six elections from 2002 to 2022; in the runoffs of those years the typical error was 1.25 points, the largest was 2.5, in 2002, and the direction varied. On 23 October 2026, two days before the runoff, the median poll put Flávio Bolsonaro at 51.0% of the valid votes, and the model gave him a 77% chance of winning. Lula won with 51.79%. Of the seven registered predictions, one was correct, one was partially correct and five were wrong.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -14,7 +14,7 @@
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
 ![tests: 10](https://img.shields.io/badge/tests-10_passing-0f766e)
 ![reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
-![data collected 2026-10-23](https://img.shields.io/badge/data%20collected-2026--10--23-c2410c)
+![polls collected 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
 
 </div>
@@ -25,15 +25,14 @@
 > of the final poll averages in the six presidential runoffs from 2002 to 2022 (1.25 percentage points), the model gave him
 > a 77% chance of winning under its central assumptions (55% to 79% across the central-model scenarios without
 > bias adjustment): the favorite, with substantial uncertainty. In the first round, the average of the final polls
-> underestimated the right-wing candidate in all six elections from 2002 to 2022, and all 12 final polls of 2026 fell
-> below the official valid-vote share of Flávio; in the runoff, the mean historical error was −0.30 percentage points
+> underestimated the right-wing candidate in all six elections from 2002 to 2022; in the runoff, the mean historical error was −0.30 percentage points
 > (standard error 0.54, 4 of 6 elections negative), with no conclusive evidence of a directional bias.
 
 > [!WARNING]
-> **A dated photograph, not today's reading.** Everything said about the 2026 runoff is the state of the polls on 23 October
-> 2026. This repository was created on that date, before the vote, and does not measure its result: the verdict of the seven registered
-> predictions is still empty in [`PREREGISTRATION.md`](PREREGISTRATION.md). The history and the pollster comparison do not
-> depend on that date.
+> **A dated photograph, not today's reading.** The original forecast for the 2026 runoff reflects the polls available on 23 October
+> 2026. This repository was created on that date, before the vote, and the original forecast was kept unchanged: the result and the assessment of the
+> seven predictions are documented in [`PREREGISTRATION.md`](PREREGISTRATION.md). The historical analysis and the comparison
+> of pollsters through 2022 do not depend on that date.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
@@ -69,7 +68,7 @@ This repository holds the data and the code behind a study of how accurate Brazi
 
 | | |
 |---|---|
-| Data collected | 23 October 2026 (polls, and the TSE registry file of that day) |
+| Data collected | 23 October 2026 (polls, and the TSE registry file of that day) and 23 December 2026 (official runoff result) |
 | 2026 runoff | 38 rounds of 17 pollsters in the aggregate; 40 rounds in the data (see Results) |
 | History | final presidential polls 1989 to 2022; 4,974 eligible late-campaign polls 2012 to 2022 |
 | Calculation | Python standard library only (3.11+); Pillow is optional, for the cover image |
@@ -97,13 +96,13 @@ provenance verified: <chain_hash of output/provenance.json>
 
 ## Results
 
-The runoff, as a snapshot of 23 October 2026 (the repository does not hold the result):
+The runoff, as a snapshot of 23 October 2026 (before the result):
 
 | Question | Answer |
 |---|---|
 | Center of the runoff | 51.0% Flávio against 49.0% Lula: the median of the latest eligible poll collected for each of 17 pollsters (the median of all 38 rounds is 51.1%) |
 | Model chance of a Flávio win | 77%: the historical error of averages of polls taken in the seven days before the vote (1.25 points) combined with the bootstrap uncertainty of the median (1.26 points in all), Student t with 6 degrees of freedom, no bias adjustment; 69% with only the 8 pollsters that have 20 or more final polls in 2012 to 2022; 55% if the decline of early October continued; 92% to 62% for other error scales (0.7 to 3.3 points) |
-| Did the 2026 first round underestimate Flávio? | All 12 final polls recorded him below the official valid-vote share, 10 of them by more than half a point (two within 0.03 point; one of those, Palver, published percentages of all votes rather than of valid votes). Mean error of his share of the two main candidates: −1.89 points; of his recorded share: −3.57 points. Lula's errors are mixed: 5 under and 4 over by more than half a point, 3 within half a point |
+| Did the final first-round polls of 2026 underestimate Flávio? | Of the 12 final polls, 11 are directly comparable, and all 11 recorded him below the official valid-vote share: 10 by more than half a point, Veritá by 0.03, within rounding. Palver published percentages of all votes, not of valid votes. Mean error in his share of the votes for the two leading candidates across all 12 polls: −1.89 points (−2.17 without Palver); in his share of valid votes across the 11 comparable polls: −3.89 points. The same 11 polls missed Lula in both directions: 4 under and 4 over by more than half a point, 3 within half a point |
 | Does the runoff repeat the first-round error? | Not in the history: correlation −0.61 between the two errors (n = 6) |
 | Does past accuracy predict future accuracy? | Weakly: Spearman 0.06 to 0.38 on the relative margin error |
 | Does any pollster always err to the same side? | Suggestive patterns, none conclusive; exploratory, on 12 selected pollsters: relative to rival pollsters, Veritá leaned toward the PT in 0 of 5 election cycles and Paraná in 0 of 4 |
@@ -126,7 +125,7 @@ Of the 40 rounds in `dados/rodadas_2t.csv`, 38 enter the aggregate. One round of
 
 | Claimed (and tested) | Not claimed |
 |---|---|
-| The numbers of the tables, recomputable from `dados/` | The result of the 2026 runoff: the repository does not hold it, and the verdict of the registered predictions is empty |
+| The numbers of the tables, recomputable from `dados/` | That the predictions were right: five of the seven were wrong, and the latest polls available by 23 October 2026 from all 17 pollsters overestimated Flávio’s share of the valid votes (December classification in [`PREREGISTRATION.md`](PREREGISTRATION.md); numerical results in `resultados/placar.json`, calculated by `codigo/placar.py`) |
 | The historical calibration of the error, from six presidential runoffs | That 77% is a long-run frequency: it is a model-implied conjecture from six elections, built on the error of averages of polls taken in the seven days before the vote and applied to a median of latest polls, and it is the reading of 23 October 2026, not of today |
 | No conclusive directional pattern among the 12 pollsters tested by election cycle | Absence of bias in any pollster: not rejecting a null hypothesis does not prove it, and not every pollster was tested |
 | Percentages collected on 23 October 2026 and the TSE file of that day are frozen evidence | That the polls can be collected again: reports change and the TSE regenerates its file every day (see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md)) |
@@ -181,7 +180,7 @@ keeps its source licenses, see [`NOTICE`](NOTICE).
   author  = {Flores, Carlos Ulisses},
   title   = {Pesquisas eleitorais 2026: acurácia, direção do erro e cenários do 2º turno},
   year    = {2026},
-  version = {0.1.0},
+  version = {0.2.0},
   url     = {https://github.com/ulissesflores/pesquisas-eleitorais-2026}
 }
 ```
@@ -195,3 +194,7 @@ There is no DOI for this version. Machine-readable metadata: [`CITATION.cff`](CI
 - Shirani-Mehr, H., Rothschild, D., Goel, S., & Gelman, A. (2018). Disentangling bias and variance in election polls. *Journal of the American Statistical Association, 113*(522), 607-614. <https://doi.org/10.1080/01621459.2018.1448823>
 - Jennings, W., & Wlezien, C. (2018). Election polling errors across time and space. *Nature Human Behaviour, 2*(4), 276-283. <https://doi.org/10.1038/s41562-018-0315-6>
 - Pindograma (2024). Ranking de institutos de pesquisa. <https://github.com/pindograma/ranking_de_institutos>
+
+---
+
+**Correction, 2026-12-23.** The results table counted all 12 final first-round polls below Flávio's official share. Palver's percentages are of all votes, not of valid votes, so only the other 11 compare directly. The mean error, −3.57 points when it mixed the two bases, is now −3.89. The sealed technical version, [`artigo/artigo-v1.md`](artigo/artigo-v1.md), keeps the old count.

@@ -1,0 +1,88 @@
+{
+ "oficial": {
+  "gerado_pelo_tse": "25/10/2026 23:27:02",
+  "votos_flavio": 59826041,
+  "votos_lula": 64256232,
+  "votos_validos": 124082273,
+  "flavio_valido": 48.2148171157374,
+  "lula_valido": 51.7851828842626
+ },
+ "P1": {
+  "probabilidade": 0.7712,
+  "ocorreu": false,
+  "brier": 0.59474944,
+  "brier_moeda": 0.25
+ },
+ "P2": {
+  "dentro_80": false,
+  "dentro_95": true,
+  "chance_de_resultado_ate_o_real": 0.03467
+ },
+ "P3": {
+  "mediana": 51.0,
+  "erro": 2.7851828842626034,
+  "acertou": false
+ },
+ "P4": {
+  "erro_historico_longo": 2.4491256830368613,
+  "erro_demais": 2.805591047527912,
+  "acertou": true
+ },
+ "P5": {
+  "n": 12,
+  "spearman": 0.45534220441992507,
+  "spearman_desempate_pela_ordem": 0.48951048951048953,
+  "spearman_so_pelo_tamanho_do_erro": -0.4133106163196243,
+  "acertou": false
+ },
+ "P6": {
+  "erro": 2.7851828842626034,
+  "acertou": false
+ },
+ "P7": {
+  "erro_gerp": 4.416761831631021,
+  "erro_vox_brasil": 1.1720279232815614,
+  "erro_mediana": 2.7851828842626034,
+  "acertou": false
+ },
+ "primeiro_turno_sem_palver": {
+  "n": 11,
+  "flavio_abaixo": 11,
+  "flavio_abaixo_mais_de_meio_ponto": 10,
+  "lula_sub_sobre_acerto": [
+   4,
+   4,
+   3
+  ],
+  "erro_flavio_medio": -3.893636363636365,
+  "erro_bipartidario_medio": -2.171100418710115,
+  "spearman_P5": 0.46013786805398726
+ },
+ "erro_por_instituto": {
+  "Vox Brasil": 1.1720279232815614,
+  "BTG/Nexus": 2.109858208937922,
+  "CNT/MDA": 2.270619777466493,
+  "Ipespe/Abrapel": 2.2851828842626034,
+  "Datafolha": 2.3228172928647552,
+  "Quaest": 2.3469806370715887,
+  "Veritá": 2.551270729002134,
+  "Instituto França": 2.591634497165842,
+  "PoderData/Aya": 2.7851828842626034,
+  "Palver": 2.805591047527912,
+  "Meio/Ideia": 2.849012671496645,
+  "Futura/100% Cidades": 2.8823615676481893,
+  "AtlasIntel/Bloomberg": 2.91454633395459,
+  "Indexa/Broadcast": 2.9479735819370205,
+  "DataTrends": 3.868516217595939,
+  "Real Time Big Data": 3.9128424587306867,
+  "Gerp": 4.416761831631021
+ },
+ "institutos_acima_do_resultado": 17,
+ "serie_historica": {
+  "erro_2026_ate_7_dias": 2.7876391456956,
+  "k": 15,
+  "maior_desde_2002": true,
+  "rms_2002_2022": 1.2500877944869804,
+  "rms_2002_2026": 1.5651220386085112
+ }
+}
