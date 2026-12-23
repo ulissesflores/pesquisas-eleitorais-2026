@@ -9,7 +9,8 @@ Locks three things: (1) ``assets/brand/facts.json`` and every picture are what
 README files prints the numbers of ``readme_values()``, formatted for its language, and
 presents the 2026 runoff as the snapshot of 23 October 2026 (never as a result); (3) the five
 files are structurally equal (same numbers, same link targets, same sections, tables and
-pictures), so a translation cannot drift from the English text.
+pictures), so a translation does not drift in these. Words around a
+number, such as "below" or a candidate's name, are not checked.
 
 This folder is outside the provenance seal on purpose: ``tests/*.py`` is sealed, and the
 README and its art are presentation, not analysis.
@@ -87,8 +88,11 @@ def readme_values() -> dict[str, tuple[float, int]]:
     probabilidade = _load("probabilidade", RAIZ / "codigo" / "probabilidade.py")
     with (RAIZ / "dados" / "rodadas_2t.csv").open(encoding="utf-8") as fh:
         n_rows = sum(1 for _ in csv.DictReader(fh))
-    sealed = ast.parse((RAIZ / "tests" / "test_numeros_publicados.py").read_text(encoding="utf-8"))
-    n_tests = sum(isinstance(n, ast.FunctionDef) and n.name.startswith("test_") for n in sealed.body)
+    n_tests = sum(
+        isinstance(n, ast.FunctionDef) and n.name.startswith("test_")
+        for arq in sorted((RAIZ / "tests").glob("test_*.py"))
+        for n in ast.parse(arq.read_text(encoding="utf-8")).body
+    )
     em = [x["spearman"] for x in rank["persist_rel_em"]]
     m3 = [x["spearman"] for x in rank["persist_rel_m3"]]
     tiny = [x for x in acc["ultima_por_instituto"] if abs(x["erro_flavio"]) < 0.1]
@@ -275,6 +279,13 @@ class TestReadmes(unittest.TestCase):
         for nome in LANGS.values():
             texto = (RAIZ / nome).read_text(encoding="utf-8")
             self.assertIn(f"-{n}_passing-", texto, nome)
+            self.assertRegex(texto, rf"\| [^|]+ \| {n} [^|]*`tests/`", nome)
+        ultimo = sorted((RAIZ / "tests").glob("test_*.py"))[-1]
+        funcoes = re.findall(r"^def (test_\w+)", ultimo.read_text(encoding="utf-8"), re.M)
+        for nome in LANGS.values():
+            texto = (RAIZ / nome).read_text(encoding="utf-8")
+            esperado = "".join(f"[ok] {ultimo.name}::{f}\n" for f in funcoes[-3:]) + "provenance verified: "
+            self.assertIn(esperado, texto, nome)
 
     def test_retrato_datado_e_veredito(self) -> None:
         """The runoff is a snapshot of 23 October 2026; the verdict exists and every README points to it."""

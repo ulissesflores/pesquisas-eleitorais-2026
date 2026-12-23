@@ -50,4 +50,5 @@ same published-number tests pass, and every file it writes (`resultados/`, `dado
 
 **Scope of the search.** The other files of the Pindograma copy were searched for identity numbers, telephone numbers
 and e-mail addresses and the search found nothing in them. Company registration numbers (CNPJ) printed in free text
-are kept: they are the registry's public identifiers of companies.
+are kept: they are the registry's public identifiers of companies. Names that a pollster wrote inside the methodology text,
+such as that of the responsible statistician, are not masked either: the patterns look for numbers and addresses, not for names.

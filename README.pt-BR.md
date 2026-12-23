@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="pesquisas-eleitorais-2026: Mediana de 23 out 2026: 51,0% para Flávio. Lula venceu com 51,79%. A média das pesquisas subestimou a direita em 6 de 6 primeiros turnos." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="pesquisas-eleitorais-2026: Mediana de 23 out 2026: 51,0% para Flávio. Lula venceu com 51,79%. A média das pesquisas subestimou a direita em 6 de 6 primeiros turnos, 2002 a 2022." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
 **Em 23 de outubro de 2026, dois dias antes do segundo turno presidencial, a mediana das pesquisas dava a Flávio Bolsonaro 51,0% dos votos válidos. Lula venceu com 51,79%. Das sete previsões que este repositório registrou antes do voto, uma acertou, uma acertou em parte e cinco erraram.**
@@ -12,7 +12,7 @@
 ![código: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![texto e figuras: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![testes: 10](https://img.shields.io/badge/tests-10_passing-0f766e)
+![testes: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
 ![reprodutível: cadeia SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![pesquisas coletadas em 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -20,8 +20,8 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** A média das pesquisas finais subestimou o candidato de direita no primeiro turno das seis eleições
-> presidenciais de 2002 a 2022. Nos segundos turnos desses anos, o erro típico foi de **1,25** ponto e a direção variou.
+> **Achado.** A média das pesquisas finais subestimou o candidato de direita (PSDB de 2002 a 2014, Bolsonaro em 2018 e 2022) no primeiro
+> turno das seis eleições presidenciais de 2002 a 2022. Nos segundos turnos desses anos, o erro típico foi de **1,25** ponto e a direção variou.
 > No segundo turno de 2026, a mediana de 17 institutos ficou **2,79** pontos acima do resultado de Flávio Bolsonaro, e o modelo
 > construído sobre esse histórico tinha dado a ele **77%** de chance de vencer.
 
@@ -33,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="51,0% Flávio no segundo turno, mediana de 17 institutos em 23 out 2026; teve 48,21%; 77% chance que o modelo deu a Flávio em 23 out 2026; Lula venceu; 6/6 primeiros turnos, 2002 a 2022, em que as pesquisas finais subestimaram a direita; 1,25 pp erro típico (RMS) da média das pesquisas nos segundos turnos, 2002 a 2022" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="51,0% Flávio no segundo turno, mediana de 17 institutos em 23 out 2026; teve 48,21%; 77% chance que o modelo deu a Flávio em 23 out 2026; Lula venceu; 6/6 primeiros turnos, 2002 a 2022, em que a média das pesquisas subestimou a direita; 1,25 pp erro típico (RMS) da média das pesquisas nos segundos turnos, 2002 a 2022" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Artigo, só em português: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Versão técnica, também em português:
@@ -57,7 +57,7 @@ Este repositório guarda os dados e o código de um estudo sobre a acurácia das
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Gravação de terminal: python3 -I make_provenance.py --verify recalcula o selo e mostra provenance verified com o hash da cadeia; python3 -I run_all.py reproduz os resultados, roda os dez testes e confere o selo de novo" src="assets/demo/verify-light.gif" width="760">
+  <img alt="Gravação de terminal: python3 -I make_provenance.py --verify recalcula o selo e mostra provenance verified com o hash da cadeia; python3 -I run_all.py reproduz os resultados, roda os 18 testes e confere o selo de novo" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -70,7 +70,7 @@ Este repositório guarda os dados e o código de um estudo sobre a acurácia das
 | História | pesquisas finais presidenciais de 1989 a 2022; 4.974 pesquisas elegíveis de fim de campanha de 2012 a 2022 |
 | Cálculo | só a biblioteca padrão do Python (3.11+); o Pillow é opcional, para a imagem de capa |
 | Selo | uma cadeia SHA-256 sobre código, testes, dados de entrada e resultados (números normalizados para seis casas decimais) |
-| Testes | 10 testes selados que conferem resultados publicados selecionados (`tests/`); os testes do README (`tests_readme/`) ficam fora do selo |
+| Testes | 18 testes selados que conferem resultados publicados selecionados (`tests/`); os testes do README (`tests_readme/`) ficam fora do selo |
 | Licenças | código GPL-3.0-or-later; texto, tabelas e figuras CC-BY-4.0 |
 
 ## Início rápido
@@ -85,9 +85,9 @@ python3 -m unittest discover -s tests_readme
 Últimas linhas esperadas do terceiro comando, `python3 -I run_all.py` (o hash é o `chain_hash` de `output/provenance.json`):
 
 ```text
-[ok] test_numeros_publicados.py::test_conformidade_tse
-[ok] test_numeros_publicados.py::test_texto_do_site
-[ok] test_numeros_publicados.py::test_determinismo
+[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
+[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
+[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
 provenance verified: <chain_hash de output/provenance.json>
 ```
 
@@ -98,12 +98,12 @@ O segundo turno, como retrato de 23 de outubro de 2026 (antes do resultado):
 | Pergunta | Resposta |
 |---|---|
 | Centro do segundo turno | 51,0% Flávio contra 49,0% Lula: mediana da pesquisa elegível mais recente coletada de cada um dos 17 institutos (a mediana de todas as 38 rodadas é 51,1%) |
-| Chance de vitória de Flávio pelo modelo | 77%: o erro histórico das médias das pesquisas feitas nos sete dias anteriores ao voto (1,25 pontos) combinado com a incerteza de bootstrap da mediana (1,26 pontos no total), t de Student com 6 graus de liberdade, sem ajuste de viés; 69% só com os 8 institutos que têm 20 ou mais pesquisas finais de 2012 a 2022; 55% se a queda do início de outubro continuasse; de 55% a 79% entre os cenários do modelo central sem ajuste de viés; de 92% a 62% para outras escalas de erro (0,7 a 3,3 pontos) |
+| Chance de vitória de Flávio pelo modelo | 77%: o erro histórico das médias das pesquisas feitas nos sete dias anteriores ao voto (1,25 pontos) combinado com a incerteza de bootstrap da mediana (1,26 pontos no total), t de Student com 6 graus de liberdade, sem ajuste de viés; 69% só com os 8 institutos que têm 20 ou mais pesquisas finais de 2012 a 2022; 55% se a queda do início de outubro continuasse; de 55% a 79% entre os cenários do modelo central sem ajuste de viés; de 92% a 62% para outras escalas de erro (0,7 a 3,3 pontos, aproximação normal) |
 | Há viés de direção nos segundos turnos? | Sem evidência conclusiva: erro médio de −0,30 ponto, de 2002 a 2022 (erro-padrão 0,54), com 4 de 6 eleições negativas |
 | As pesquisas finais do primeiro turno de 2026 subestimaram Flávio? | Das 12 pesquisas finais, 11 permitem comparação direta, e as 11 o registraram abaixo da fatia oficial de votos válidos: 10 por mais de meio ponto, a Veritá por 0,03, dentro do arredondamento. A Palver publicou percentuais sobre o total de votos, não sobre os votos válidos. Erro médio do seu percentual entre os dois principais candidatos, nas 12: −1,89 ponto (−2,17 sem a Palver); do seu percentual de votos válidos, nas 11: −3,89 pontos. As mesmas 11 erraram Lula para os dois lados: 4 abaixo e 4 acima por mais de meio ponto, 3 com diferença de até meio ponto |
 | O segundo turno repete o erro do primeiro? | Não nos dados históricos: correlação −0,61 entre os dois erros (n = 6) |
 | A acurácia passada prevê a futura? | Pouco: Spearman de 0,06 a 0,38 no erro relativo da margem |
-| Algum instituto erra sempre para o mesmo lado? | Padrões sugestivos, nenhum conclusivo; exploratório, em 12 institutos selecionados: em relação aos concorrentes, a Veritá pendeu ao PT em 0 de 5 ciclos eleitorais e a Paraná em 0 de 4 |
+| Algum instituto erra sempre para o mesmo lado? | Padrões sugestivos, nenhum conclusivo; exploratório, em 12 institutos selecionados |
 
 O erro da média das pesquisas finais para o candidato de direita, em votos válidos e pontos percentuais (negativo significa
 subestimado; pesquisas até 7 dias antes do voto; o gráfico acima representa estas linhas):
@@ -146,9 +146,9 @@ resultados/    saídas JSON/CSV
 artigo/        versão técnica (artigo-v1.md, montada de artigo-v1.src.md)
 site/          fonte do artigo do site e material gerado (MDX, datasets dos gráficos, capa)
 tests/         números publicados como asserções (selado)
-tests_readme/  arte do README e README em cinco idiomas travados ao dado (fora do selo)
+tests_readme/  arte do README e README em cinco idiomas conferidos em parte com o dado (fora do selo)
 assets/        arte do README desenhada por código (brand/) e gravação de terminal (demo/)
-docs/          adr/ (decisões), community/ (guias traduzidos), laudos/ (auditoria independente)
+docs/          adr/ (decisões), community/ (guias traduzidos)
 output/        selo de proveniência
 ```
 
