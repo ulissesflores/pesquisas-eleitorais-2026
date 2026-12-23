@@ -35,5 +35,9 @@
   "runoff_bias": -0.300507,
   "runoff_bias_se": 0.542663,
   "final_polls_2026": 12,
-  "final_polls_below_result": 12
+  "comparable_polls": 11,
+  "comparable_polls_below_result": 11,
+  "official_flavio": 48.214817,
+  "official_lula": 51.785183,
+  "median_error": 2.785183
 }

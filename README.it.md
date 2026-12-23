@@ -2,17 +2,17 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-it-dark.svg">
-  <img alt="pesquisas-eleitorais-2026: Istantanea 23 ott 2026: mediana 51,0%, probabilità 77% (modello) per Flávio. La media dei sondaggi ha sottostimato la destra in 6 primi turni su 6." src="assets/brand/banner-it-light.svg" width="100%">
+  <img alt="pesquisas-eleitorais-2026: Mediana del 23 ott 2026: 51,0% per Flávio. Lula ha vinto con 51,79%. La media dei sondaggi ha sottostimato la destra in 6 primi turni su 6, 2002-2022." src="assets/brand/banner-it-light.svg" width="100%">
 </picture>
 
-**La media dei sondaggi finali ha sottostimato la destra al primo turno nelle sei elezioni dal 2002 al 2022; al ballottaggio di quegli anni l'errore tipico è stato di 1,25 punti e il maggiore di 2,5, nel 2002. La direzione dell'errore è variata da un'elezione all'altra. Il 23 ottobre 2026, due giorni prima del ballottaggio, la mediana dei sondaggi dava a Flávio Bolsonaro il 51,0% dei voti validi, e il modello il 77% di probabilità di vittoria. Lula ha vinto con il 51,79%. Delle sette previsioni registrate, una si è avverata, una si è avverata in parte e cinque non si sono avverate.**
+**Il 23 ottobre 2026, due giorni prima del ballottaggio presidenziale, la mediana dei sondaggi dava a Flávio Bolsonaro il 51,0% dei voti validi. Lula ha vinto con il 51,79%. Delle sette previsioni registrate in questo repository prima del voto, una era corretta, una corretta in parte e cinque sbagliate.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **Italiano** · [עברית](README.he.md)
 
 ![codice: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![testo e figure: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![test: 10](https://img.shields.io/badge/tests-10_passing-0f766e)
+![test: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
 ![riproducibile: catena SHA-256](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![sondaggi raccolti il 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -20,14 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Il 23 ottobre 2026, due giorni prima del ballottaggio, la mediana dell'ultimo sondaggio ammissibile raccolto
-> per ciascuno dei 17 istituti dava a Flávio Bolsonaro il 51,0% dei voti validi. Applicando a quella mediana
-> l'errore storico delle medie dei sondaggi finali nei sei ballottaggi presidenziali dal 2002 al 2022 (1,25 punti
-> percentuali), il modello gli attribuiva il 77% di probabilità di vittoria con le ipotesi centrali (dal 55% al
-> 79% tra gli scenari del modello centrale senza correzione di bias): favorito, con molta incertezza. Al primo turno, la
-> media dei sondaggi finali ha sottostimato il candidato di destra in tutte e sei le elezioni dal 2002 al 2022; al ballottaggio,
-> l'errore storico medio è stato di −0,30 punti percentuali (errore standard 0,54, 4 elezioni su 6 con
-> segno negativo), senza prove conclusive di un bias direzionale.
+> **Risultato.** La media dei sondaggi finali ha sottostimato il candidato di destra (PSDB dal 2002 al 2014, Bolsonaro nel 2018 e nel 2022) al primo
+> turno di tutte e sei le elezioni presidenziali dal 2002 al 2022. Nei ballottaggi di quegli anni l'errore tipico è stato di **1,25** punti e la direzione è variata.
+> Al ballottaggio del 2026 la mediana di 17 istituti è stata di **2,79** punti sopra il risultato di Flávio Bolsonaro, e il modello
+> costruito su quello storico gli aveva dato il **77%** di probabilità di vincere.
 
 > [!WARNING]
 > **Una fotografia datata, non la lettura di oggi.** La previsione originale per il ballottaggio del 2026 riflette i sondaggi disponibili il
@@ -37,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-it-dark.svg">
-  <img alt="51,0% ballottaggio: mediana di Flávio nei voti validi, sondaggio più recente di ciascuno dei 17 istituti; 77% probabilità di Flávio secondo il modello, scenario centrale; da 55% a 79% in altri centri, senza correzione di bias; 6/6 primi turni, dal 2002 al 2022, in cui la media dei sondaggi finali ha sottostimato la destra; 1,25 pp errore tipico (RMS) della media dei sondaggi nei sei ballottaggi presidenziali, dal 2002 al 2022" src="assets/brand/cards-it-light.svg" width="100%">
+  <img alt="51,0% Flávio al ballottaggio, mediana di 17 istituti il 23 ott 2026; ha avuto 48,21%; 77% probabilità data dal modello a Flávio il 23 ott 2026; ha vinto Lula; 6/6 primi turni, 2002-2022, in cui la media dei sondaggi ha sottostimato la destra; 1,25 pp errore tipico (RMS) della media dei sondaggi nei ballottaggi, 2002-2022" src="assets/brand/cards-it-light.svg" width="100%">
 </picture>
 
 Articolo, solo in portoghese: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Versione tecnica, anch'essa in portoghese:
@@ -61,7 +57,7 @@ Questo repository contiene i dati e il codice di uno studio sull'accuratezza dei
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Registrazione del terminale: python3 -I make_provenance.py --verify ricalcola il sigillo e mostra provenance verified con l'hash della catena; python3 -I run_all.py riproduce i risultati, esegue i dieci test e verifica di nuovo il sigillo" src="assets/demo/verify-light.gif" width="760">
+  <img alt="Registrazione del terminale: python3 -I make_provenance.py --verify ricalcola il sigillo e mostra provenance verified con l'hash della catena; python3 -I run_all.py riproduce i risultati, esegue i 18 test e verifica di nuovo il sigillo" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -74,7 +70,7 @@ Questo repository contiene i dati e il codice di uno studio sull'accuratezza dei
 | Storia | sondaggi finali presidenziali dal 1989 al 2022; 4.974 sondaggi ammissibili di fine campagna dal 2012 al 2022 |
 | Calcolo | solo la libreria standard di Python (3.11+); Pillow è facoltativo, per l'immagine di copertina |
 | Sigillo | una catena SHA-256 su codice, test, dati di input e risultati (numeri normalizzati a sei decimali) |
-| Test | 10 test sigillati di risultati pubblicati selezionati (`tests/`); i test del README (`tests_readme/`) sono fuori dal sigillo |
+| Test | 18 test sigillati di risultati pubblicati selezionati (`tests/`); i test del README (`tests_readme/`) sono fuori dal sigillo |
 | Licenze | codice GPL-3.0-or-later; testo, tabelle e figure CC-BY-4.0 |
 
 ## Avvio rapido
@@ -89,9 +85,9 @@ python3 -m unittest discover -s tests_readme
 Ultime righe attese del terzo comando, `python3 -I run_all.py` (l'hash è il `chain_hash` di `output/provenance.json`):
 
 ```text
-[ok] test_numeros_publicados.py::test_conformidade_tse
-[ok] test_numeros_publicados.py::test_texto_do_site
-[ok] test_numeros_publicados.py::test_determinismo
+[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
+[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
+[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
 provenance verified: <chain_hash di output/provenance.json>
 ```
 
@@ -102,11 +98,12 @@ Il ballottaggio, come istantanea del 23 ottobre 2026 (prima del risultato):
 | Domanda | Risposta |
 |---|---|
 | Centro del ballottaggio | 51,0% Flávio contro 49,0% Lula: la mediana dell'ultimo sondaggio ammissibile raccolto per ciascuno dei 17 istituti (la mediana di tutte le 38 rilevazioni è 51,1%) |
-| Probabilità di vittoria di Flávio secondo il modello | 77%: l'errore storico delle medie dei sondaggi svolti nei sette giorni precedenti il voto (1,25 punti) combinato con l'incertezza bootstrap della mediana (1,26 punti in tutto), t di Student con 6 gradi di libertà, senza correzione di bias; 69% solo con gli 8 istituti che hanno 20 o più sondaggi finali nel 2012-2022; 55% se il calo di inizio ottobre fosse continuato; dal 92% al 62% per altre scale di errore (da 0,7 a 3,3 punti) |
+| Probabilità di vittoria di Flávio secondo il modello | 77%: l'errore storico delle medie dei sondaggi svolti nei sette giorni precedenti il voto (1,25 punti) combinato con l'incertezza bootstrap della mediana (1,26 punti in tutto), t di Student con 6 gradi di libertà, senza correzione di bias; 69% solo con gli 8 istituti che hanno 20 o più sondaggi finali nel 2012-2022; 55% se il calo di inizio ottobre fosse continuato; dal 55% al 79% tra gli scenari del modello centrale senza correzione di bias; dal 92% al 62% per altre scale di errore (da 0,7 a 3,3 punti, approssimazione normale) |
+| C'è un bias di direzione nei ballottaggi? | Nessuna prova conclusiva: errore medio di −0,30 punti, dal 2002 al 2022 (errore standard 0,54), con 4 elezioni su 6 negative |
 | I sondaggi finali del primo turno del 2026 hanno sottostimato Flávio? | Dei 12 sondaggi finali, 11 permettono un confronto diretto, e tutti gli 11 gli attribuivano meno della percentuale ufficiale di voti validi: 10 per più di mezzo punto, Veritá per 0,03, entro l'arrotondamento. Palver ha pubblicato percentuali sul totale dei voti, non sui voti validi. Errore medio della sua percentuale tra i due candidati principali, nei 12: −1,89 punti (−2,17 senza Palver); della sua percentuale di voti validi, negli 11: −3,89 punti. Gli stessi 11 hanno sbagliato su Lula nei due sensi: 4 sotto e 4 sopra di oltre mezzo punto, 3 entro mezzo punto |
 | Il ballottaggio ripete l'errore del primo turno? | Non nei dati storici: correlazione −0,61 tra i due errori (n = 6) |
 | L'accuratezza passata prevede quella futura? | Poco: Spearman da 0,06 a 0,38 sull'errore relativo del margine |
-| Qualche istituto sbaglia sempre dalla stessa parte? | Emergono alcuni indizi, nessuno conclusivo; analisi esplorativa su 12 istituti selezionati: rispetto ai concorrenti, Veritá si è inclinato verso il PT in 0 cicli elettorali su 5 e Paraná in 0 su 4 |
+| Qualche istituto sbaglia sempre dalla stessa parte? | Emergono alcuni indizi, nessuno conclusivo; analisi esplorativa su 12 istituti selezionati |
 
 L'errore della media dei sondaggi finali per il candidato di destra, in voti validi e punti percentuali (negativo significa
 sottostimato; sondaggi fino a 7 giorni prima del voto; il grafico qui sopra rappresenta queste righe):
@@ -149,9 +146,9 @@ resultados/    output JSON/CSV
 artigo/        versione tecnica (artigo-v1.md, costruita da artigo-v1.src.md)
 site/          sorgente dell'articolo del sito e materiale generato (MDX, dataset dei grafici, copertina)
 tests/         numeri pubblicati come asserzioni (sigillato)
-tests_readme/  grafica del README e README in cinque lingue bloccati ai dati (fuori dal sigillo)
+tests_readme/  grafica del README e README in cinque lingue controllati in parte sui dati (fuori dal sigillo)
 assets/        grafica del README disegnata da codice (brand/) e registrazione del terminale (demo/)
-docs/          adr/ (decisioni), community/ (guide tradotte), laudos/ (audit indipendente)
+docs/          adr/ (decisioni), community/ (guide tradotte)
 output/        sigillo di provenienza
 ```
 
@@ -173,6 +170,8 @@ mantengono le licenze di origine, vedi il [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Sito web](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Pagina del progetto](https://ulissesflores.com/it/repositorios/pesquisas-eleitorais-2026)
 
 ## Come citare
 

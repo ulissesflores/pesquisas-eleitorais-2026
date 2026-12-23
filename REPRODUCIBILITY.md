@@ -19,7 +19,7 @@
 python3 -I run_all.py
 ```
 
-Saída esperada nas últimas linhas: `[ok] test_numeros_publicados.py::test_determinismo` e
+Saída esperada nas últimas linhas: `[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos` e
 `provenance verified: <chain_hash>`.
 
 ## Trilha 2, conferência de fora

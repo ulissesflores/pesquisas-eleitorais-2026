@@ -2,17 +2,17 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-en-dark.svg">
-  <img alt="pesquisas-eleitorais-2026: Snapshot of 23 Oct 2026: 51.0% median, 77% model chance for Flávio in the runoff. The poll average underestimated the right in 6 of 6 first rounds." src="assets/brand/banner-en-light.svg" width="100%">
+  <img alt="pesquisas-eleitorais-2026: Median on 23 Oct 2026: 51.0% for Flávio. Lula won with 51.79%. The poll average underestimated the right in 6 of 6 first rounds, 2002 to 2022." src="assets/brand/banner-en-light.svg" width="100%">
 </picture>
 
-**The average of the final polls underestimated the right in the first round of all six elections from 2002 to 2022; in the runoffs of those years the typical error was 1.25 points, the largest was 2.5, in 2002, and the direction varied. On 23 October 2026, two days before the runoff, the median poll put Flávio Bolsonaro at 51.0% of the valid votes, and the model gave him a 77% chance of winning. Lula won with 51.79%. Of the seven registered predictions, one was correct, one was partially correct and five were wrong.**
+**On 23 October 2026, two days before the presidential runoff, the median poll gave Flávio Bolsonaro 51.0% of the valid votes. Lula won with 51.79%. Of the seven predictions this repository registered before the vote, one was correct, one was partially correct and five were wrong.**
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
 ![code: GPL-3.0-or-later](https://img.shields.io/badge/code-GPL--3.0--or--later-0f766e)
 ![text and figures: CC BY 4.0](https://img.shields.io/badge/text-CC--BY--4.0-0f766e)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)
-![tests: 10](https://img.shields.io/badge/tests-10_passing-0f766e)
+![tests: 18](https://img.shields.io/badge/tests-18_passing-0f766e)
 ![reproducible: SHA-256 chain](https://img.shields.io/badge/reproducible-SHA--256_chain-0f766e)
 ![polls collected 2026-10-23](https://img.shields.io/badge/polls%20collected-2026--10--23-c2410c)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18555/badge)](https://www.bestpractices.dev/projects/18555)
@@ -20,13 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** On 23 October 2026, two days before the runoff, the median of the latest eligible poll collected for each of
-> 17 pollsters gave Flávio Bolsonaro 51.0% of the valid votes. Applying to that median the historical error
-> of the final poll averages in the six presidential runoffs from 2002 to 2022 (1.25 percentage points), the model gave him
-> a 77% chance of winning under its central assumptions (55% to 79% across the central-model scenarios without
-> bias adjustment): the favorite, with substantial uncertainty. In the first round, the average of the final polls
-> underestimated the right-wing candidate in all six elections from 2002 to 2022; in the runoff, the mean historical error was −0.30 percentage points
-> (standard error 0.54, 4 of 6 elections negative), with no conclusive evidence of a directional bias.
+> **Finding.** The average of the final polls underestimated the right-wing candidate (PSDB from 2002 to 2014, Bolsonaro in 2018 and 2022) in the first
+> round of all six presidential elections from 2002 to 2022. In the runoffs of those years its typical error was **1.25** points and the direction varied.
+> In the 2026 runoff the median of 17 pollsters was **2.79** points above Flávio Bolsonaro's result, and the model built on that
+> history had given him a **77%** chance of winning.
 
 > [!WARNING]
 > **A dated photograph, not today's reading.** The original forecast for the 2026 runoff reflects the polls available on 23 October
@@ -36,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-en-dark.svg">
-  <img alt="51.0% runoff: median of Flávio among valid votes, latest poll of each of 17 pollsters; 77% model chance for Flávio in the central scenario; 55% to 79% across other centers, no bias adjustment; 6/6 first rounds, 2002 to 2022, in which the average of the final polls underestimated the right; 1.25 pp typical error (RMS) of the poll average in the six presidential runoffs, 2002 to 2022" src="assets/brand/cards-en-light.svg" width="100%">
+  <img alt="51.0% Flávio in the runoff, median of 17 pollsters on 23 Oct 2026; he got 48.21%; 77% chance the model gave Flávio on 23 Oct 2026; Lula won; 6/6 first rounds, 2002 to 2022, in which the poll average underestimated the right; 1.25 pp typical error (RMS) of the poll average in the runoffs, 2002 to 2022" src="assets/brand/cards-en-light.svg" width="100%">
 </picture>
 
 Article, in Portuguese only: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Technical version, also in Portuguese:
@@ -60,7 +57,7 @@ This repository holds the data and the code behind a study of how accurate Brazi
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/demo/verify-dark.gif">
-  <img alt="Terminal recording: python3 -I make_provenance.py --verify recomputes the seal and prints provenance verified with the chain hash; python3 -I run_all.py rebuilds the results, runs the ten tests and verifies the seal again" src="assets/demo/verify-light.gif" width="760">
+  <img alt="Terminal recording: python3 -I make_provenance.py --verify recomputes the seal and prints provenance verified with the chain hash; python3 -I run_all.py rebuilds the results, runs the 18 tests and verifies the seal again" src="assets/demo/verify-light.gif" width="760">
 </picture>
 </p>
 
@@ -73,7 +70,7 @@ This repository holds the data and the code behind a study of how accurate Brazi
 | History | final presidential polls 1989 to 2022; 4,974 eligible late-campaign polls 2012 to 2022 |
 | Calculation | Python standard library only (3.11+); Pillow is optional, for the cover image |
 | Seal | one SHA-256 chain over code, tests, input data and results (numbers normalized to six decimals) |
-| Tests | 10 sealed tests of selected published results (`tests/`); the README tests (`tests_readme/`) are outside the seal |
+| Tests | 18 sealed tests of selected published results (`tests/`); the README tests (`tests_readme/`) are outside the seal |
 | Licenses | code GPL-3.0-or-later; text, tables and figures CC-BY-4.0 |
 
 ## Quick start
@@ -88,9 +85,9 @@ python3 -m unittest discover -s tests_readme
 Expected final lines of the third command, `python3 -I run_all.py` (the hash is the `chain_hash` of `output/provenance.json`):
 
 ```text
-[ok] test_numeros_publicados.py::test_conformidade_tse
-[ok] test_numeros_publicados.py::test_texto_do_site
-[ok] test_numeros_publicados.py::test_determinismo
+[ok] test_reduz_tse.py::test_colunas_do_reduzido_sao_so_as_lidas
+[ok] test_reduz_tse.py::test_reduzido_nao_tem_dado_pessoal_restante
+[ok] test_reduz_tse.py::test_zips_oficiais_nao_sao_redistribuidos
 provenance verified: <chain_hash of output/provenance.json>
 ```
 
@@ -101,11 +98,12 @@ The runoff, as a snapshot of 23 October 2026 (before the result):
 | Question | Answer |
 |---|---|
 | Center of the runoff | 51.0% Flávio against 49.0% Lula: the median of the latest eligible poll collected for each of 17 pollsters (the median of all 38 rounds is 51.1%) |
-| Model chance of a Flávio win | 77%: the historical error of averages of polls taken in the seven days before the vote (1.25 points) combined with the bootstrap uncertainty of the median (1.26 points in all), Student t with 6 degrees of freedom, no bias adjustment; 69% with only the 8 pollsters that have 20 or more final polls in 2012 to 2022; 55% if the decline of early October continued; 92% to 62% for other error scales (0.7 to 3.3 points) |
+| Model chance of a Flávio win | 77%: the historical error of averages of polls taken in the seven days before the vote (1.25 points) combined with the bootstrap uncertainty of the median (1.26 points in all), Student t with 6 degrees of freedom, no bias adjustment; 69% with only the 8 pollsters that have 20 or more final polls in 2012 to 2022; 55% if the decline of early October continued; 55% to 79% across the central-model scenarios without bias adjustment; 92% to 62% for other error scales (0.7 to 3.3 points, normal approximation) |
+| Is there a directional bias in the runoffs? | Not conclusively: mean error of −0.30 points, 2002 to 2022 (standard error 0.54), with 4 of 6 elections negative |
 | Did the final first-round polls of 2026 underestimate Flávio? | Of the 12 final polls, 11 are directly comparable, and all 11 recorded him below the official valid-vote share: 10 by more than half a point, Veritá by 0.03, within rounding. Palver published percentages of all votes, not of valid votes. Mean error in his share of the votes for the two leading candidates across all 12 polls: −1.89 points (−2.17 without Palver); in his share of valid votes across the 11 comparable polls: −3.89 points. The same 11 polls missed Lula in both directions: 4 under and 4 over by more than half a point, 3 within half a point |
 | Does the runoff repeat the first-round error? | Not in the history: correlation −0.61 between the two errors (n = 6) |
 | Does past accuracy predict future accuracy? | Weakly: Spearman 0.06 to 0.38 on the relative margin error |
-| Does any pollster always err to the same side? | Suggestive patterns, none conclusive; exploratory, on 12 selected pollsters: relative to rival pollsters, Veritá leaned toward the PT in 0 of 5 election cycles and Paraná in 0 of 4 |
+| Does any pollster always err to the same side? | Suggestive patterns, none conclusive; exploratory, on 12 selected pollsters |
 
 The error of the final poll average for the right-wing candidate, in valid votes and percentage points (negative means
 underestimated; polls up to 7 days before the vote; the chart above draws these rows):
@@ -148,9 +146,9 @@ resultados/    JSON/CSV outputs
 artigo/        technical version (artigo-v1.md, built from artigo-v1.src.md)
 site/          source of the site article and generated material (MDX, chart datasets, cover)
 tests/         published numbers as assertions (sealed)
-tests_readme/  README art and five-language README locked to the data (outside the seal)
+tests_readme/  README art and five-language README checked in part against the data (outside the seal)
 assets/        README art drawn by code (brand/) and the terminal recording (demo/)
-docs/          adr/ (decisions), community/ (translated guides), laudos/ (independent audit)
+docs/          adr/ (decisions), community/ (translated guides)
 output/        provenance seal
 ```
 
@@ -172,6 +170,8 @@ keeps its source licenses, see [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Website](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/pesquisas-eleitorais-2026)
 
 ## Citation
 
