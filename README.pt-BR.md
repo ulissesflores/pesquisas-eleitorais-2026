@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-pt-BR-dark.svg">
-  <img alt="pesquisas-eleitorais-2026: Retrato de 23 out 2026: mediana de 51,0%, 77% de chance pelo modelo para Flávio. A média das pesquisas subestimou a direita em 6 de 6 primeiros turnos." src="assets/brand/banner-pt-BR-light.svg" width="100%">
+  <img alt="pesquisas-eleitorais-2026: Mediana de 23 out 2026: 51,0% para Flávio. Lula venceu com 51,79%. A média das pesquisas subestimou a direita em 6 de 6 primeiros turnos." src="assets/brand/banner-pt-BR-light.svg" width="100%">
 </picture>
 
-**A média das pesquisas finais subestimou a direita no primeiro turno nas seis eleições de 2002 a 2022; no segundo turno desses anos o erro típico foi de 1,25 ponto e o maior, de 2,5, em 2002. A direção do erro variou entre as eleições. Em 23 de outubro de 2026, dois dias antes do segundo turno, a mediana das pesquisas dava a Flávio Bolsonaro 51,0% dos votos válidos, e o modelo, 77% de chance de vencer. Lula venceu com 51,79%. Das sete previsões registradas, uma acertou, uma acertou em parte e cinco erraram.**
+**Em 23 de outubro de 2026, dois dias antes do segundo turno presidencial, a mediana das pesquisas dava a Flávio Bolsonaro 51,0% dos votos válidos. Lula venceu com 51,79%. Das sete previsões que este repositório registrou antes do voto, uma acertou, uma acertou em parte e cinco erraram.**
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -20,14 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Em 23 de outubro de 2026, dois dias antes do segundo turno, a mediana da pesquisa elegível mais recente coletada
-> de cada um dos 17 institutos dava a Flávio Bolsonaro 51,0% dos votos válidos. Aplicando a essa mediana o
-> erro histórico das médias das pesquisas finais nos seis segundos turnos presidenciais de 2002 a 2022 (1,25 pontos
-> percentuais), o modelo lhe dava 77% de chance de vitória nas suposições centrais (de 55% a 79% entre os
-> cenários do modelo central sem ajuste de viés): favorito, com muita incerteza. No primeiro turno, a média das pesquisas
-> finais subestimou o candidato de direita nas seis eleições de 2002 a 2022; no segundo turno, o erro histórico médio foi de −0,30 pontos
-> percentuais (erro-padrão 0,54, 4 de 6 eleições com sinal negativo), sem evidência conclusiva de viés
-> direcional.
+> **Achado.** A média das pesquisas finais subestimou o candidato de direita no primeiro turno das seis eleições
+> presidenciais de 2002 a 2022. Nos segundos turnos desses anos, o erro típico foi de **1,25** ponto e a direção variou.
+> No segundo turno de 2026, a mediana de 17 institutos ficou **2,79** pontos acima do resultado de Flávio Bolsonaro, e o modelo
+> construído sobre esse histórico tinha dado a ele **77%** de chance de vencer.
 
 > [!WARNING]
 > **Um retrato datado, não a leitura de hoje.** A previsão original para o segundo turno de 2026 reflete as pesquisas disponíveis em 23 de
@@ -37,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-pt-BR-dark.svg">
-  <img alt="51,0% segundo turno: mediana de Flávio nos votos válidos, pesquisa mais recente de cada um dos 17 institutos; 77% chance de Flávio pelo modelo no cenário central; de 55% a 79% nos outros centros, sem ajuste de viés; 6/6 primeiros turnos, de 2002 a 2022, em que a média das pesquisas finais subestimou a direita; 1,25 pp erro típico (RMS) da média das pesquisas nos seis segundos turnos presidenciais, de 2002 a 2022" src="assets/brand/cards-pt-BR-light.svg" width="100%">
+  <img alt="51,0% Flávio no segundo turno, mediana de 17 institutos em 23 out 2026; teve 48,21%; 77% chance que o modelo deu a Flávio em 23 out 2026; Lula venceu; 6/6 primeiros turnos, 2002 a 2022, em que as pesquisas finais subestimaram a direita; 1,25 pp erro típico (RMS) da média das pesquisas nos segundos turnos, 2002 a 2022" src="assets/brand/cards-pt-BR-light.svg" width="100%">
 </picture>
 
 Artigo, só em português: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Versão técnica, também em português:
@@ -102,7 +98,8 @@ O segundo turno, como retrato de 23 de outubro de 2026 (antes do resultado):
 | Pergunta | Resposta |
 |---|---|
 | Centro do segundo turno | 51,0% Flávio contra 49,0% Lula: mediana da pesquisa elegível mais recente coletada de cada um dos 17 institutos (a mediana de todas as 38 rodadas é 51,1%) |
-| Chance de vitória de Flávio pelo modelo | 77%: o erro histórico das médias das pesquisas feitas nos sete dias anteriores ao voto (1,25 pontos) combinado com a incerteza de bootstrap da mediana (1,26 pontos no total), t de Student com 6 graus de liberdade, sem ajuste de viés; 69% só com os 8 institutos que têm 20 ou mais pesquisas finais de 2012 a 2022; 55% se a queda do início de outubro continuasse; de 92% a 62% para outras escalas de erro (0,7 a 3,3 pontos) |
+| Chance de vitória de Flávio pelo modelo | 77%: o erro histórico das médias das pesquisas feitas nos sete dias anteriores ao voto (1,25 pontos) combinado com a incerteza de bootstrap da mediana (1,26 pontos no total), t de Student com 6 graus de liberdade, sem ajuste de viés; 69% só com os 8 institutos que têm 20 ou mais pesquisas finais de 2012 a 2022; 55% se a queda do início de outubro continuasse; de 55% a 79% entre os cenários do modelo central sem ajuste de viés; de 92% a 62% para outras escalas de erro (0,7 a 3,3 pontos) |
+| Há viés de direção nos segundos turnos? | Sem evidência conclusiva: erro médio de −0,30 ponto, de 2002 a 2022 (erro-padrão 0,54), com 4 de 6 eleições negativas |
 | As pesquisas finais do primeiro turno de 2026 subestimaram Flávio? | Das 12 pesquisas finais, 11 permitem comparação direta, e as 11 o registraram abaixo da fatia oficial de votos válidos: 10 por mais de meio ponto, a Veritá por 0,03, dentro do arredondamento. A Palver publicou percentuais sobre o total de votos, não sobre os votos válidos. Erro médio do seu percentual entre os dois principais candidatos, nas 12: −1,89 ponto (−2,17 sem a Palver); do seu percentual de votos válidos, nas 11: −3,89 pontos. As mesmas 11 erraram Lula para os dois lados: 4 abaixo e 4 acima por mais de meio ponto, 3 com diferença de até meio ponto |
 | O segundo turno repete o erro do primeiro? | Não nos dados históricos: correlação −0,61 entre os dois erros (n = 6) |
 | A acurácia passada prevê a futura? | Pouco: Spearman de 0,06 a 0,38 no erro relativo da margem |
@@ -173,6 +170,8 @@ mantêm as licenças de origem, veja o [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Site](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página do projeto](https://ulissesflores.com/repositorios/pesquisas-eleitorais-2026)
 
 ## Como citar
 

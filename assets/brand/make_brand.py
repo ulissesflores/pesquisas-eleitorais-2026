@@ -6,12 +6,12 @@ Purpose
 -------
 Draws every picture of the README from the repository's own results (``resultados/*.json``); no
 number is typed by hand. Claim map ("no picture without a claim"): the banner and card 1, the
-runoff median of 23 October 2026 (the last poll of each pollster); card 2, the central win
-probability and its range over the scenarios without bias adjustment; card 3 and the first-round
+runoff median of 23 October 2026 (the last poll of each pollster) beside the official result; card 2,
+the central win probability beside the outcome; card 3 and the first-round
 rows of the chart, the error of the final poll average against the right-wing candidate in the six
 elections from 2002 to 2022; card 4 and the runoff rows of the chart, the size and the lack of
-direction of the same error in the six presidential runoffs. Nothing here measures the result of
-the 2026 runoff, whose result is kept apart, in PREREGISTRATION.md.
+direction of the same error in the six presidential runoffs. The official
+result of the 2026 runoff is read from ``resultados/placar.json``.
 
 Inputs
 ------
@@ -103,6 +103,10 @@ def wrap(s: str, width: int) -> list[str]:
 def text(x, y, s, fill, size, weight=400, anchor="start", rtl=False, mono=False) -> str:
     """Return an SVG text element; ``anchor`` is visual (``start`` = left edge, also in RTL)."""
     d = ' direction="rtl" unicode-bidi="plaintext"' if rtl else ""
+    if rtl:
+        # "plaintext" takes the direction from the first letter: the mark keeps a line that starts
+        # with a Latin word running from right to left.
+        s = "\u200f" + s
     if rtl and anchor in ("start", "end"):
         anchor = "end" if anchor == "start" else "start"
     fam = MONO if mono else FONT
@@ -317,13 +321,14 @@ def measure() -> dict:
         The runoff median (last poll of each pollster, and over all rounds) and the central probability of 23 October 2026, the range of the
         probability over the scenarios without bias adjustment, the historical error of the
         poll average by election (first round and runoff, 2002 to 2022), its RMS in the runoffs,
-        and the count of the 12 final first-round polls of 2026 that fell below the result. Also
+        the count of comparable final first-round polls of 2026 below the result, and the official runoff result. Also
         written to ``facts.json`` and locked by ``test_brand_numbers.py``.
     """
     res = ROOT / "resultados"
     m = json.loads((res / "modelo_2t.json").read_text(encoding="utf-8"))
     p = json.loads((res / "probabilidade.json").read_text(encoding="utf-8"))
     a = json.loads((res / "acuracia_1t_2026.json").read_text(encoding="utf-8"))
+    score = json.loads((res / "placar.json").read_text(encoding="utf-8"))
     first = {int(y): v["erro"] for y, v in p["erro_agregado_1T_por_ano"].items() if v["k"] >= 2}
     runoff = {int(y): v["erro"] for y, v in p["erro_agregado_2T_por_ano"].items() if v["k"] >= 2}
     assert sorted(first) == sorted(runoff), "first round and runoff cover the same elections"
@@ -354,7 +359,11 @@ def measure() -> dict:
             "runoff_bias": p["vies_medio_2T_direita"],
             "runoff_bias_se": p["ep_vies"],
             "final_polls_2026": a["n_finais"],
-            "final_polls_below_result": a["flavio_abaixo"],
+            "comparable_polls": score["primeiro_turno_sem_palver"]["n"],
+            "comparable_polls_below_result": score["primeiro_turno_sem_palver"]["flavio_abaixo"],
+            "official_flavio": score["oficial"]["flavio_valido"],
+            "official_lula": score["oficial"]["lula_valido"],
+            "median_error": score["P3"]["erro"],
         }
     )
 
@@ -368,6 +377,8 @@ def _vars(f: dict, lang: str) -> dict:
         "pmax": fmt(f["p_max"] * 100, lang, 0),
         "n": len(f["years"]),
         "npoll": f["n_pollsters"],
+        "flavio": fmt(f["official_flavio"], lang, 2),
+        "lula": fmt(f["official_lula"], lang, 2),
     }
 
 
@@ -383,13 +394,13 @@ SPEC = {
     "text": {
         "en": dict(
             title="Election polls 2026: who is right, who is wrong, and which way",
-            tag="Snapshot of 23 Oct 2026: {median}% median, {p}% model chance for Flávio in the runoff. The poll average underestimated the right in {n} of {n} first rounds.",
+            tag="Runoff polls of 23 Oct 2026: {median}% for Flávio, the median. Lula won with {lula}%. The poll average underestimated the right in {n} of {n} first rounds.",
             chips="open data with source links  ·  standard library only  ·  sealed SHA-256 chain",
             cards=[
-                "runoff: median of Flávio among valid votes, latest poll of each of {npoll} pollsters",
-                "model chance for Flávio in the central scenario; {pmin}% to {pmax}% across other centers, no bias adjustment",
-                "first rounds, 2002 to 2022, in which the average of the final polls underestimated the right",
-                "typical error (RMS) of the poll average in the six presidential runoffs, 2002 to 2022",
+                "Flávio in the runoff, median of {npoll} pollsters on 23 Oct 2026; he got {flavio}%",
+                "chance the model gave Flávio on 23 Oct 2026; Lula won",
+                "first rounds, 2002 to 2022, in which the final polls underestimated the right",
+                "typical error (RMS) of the poll average in the runoffs, 2002 to 2022",
             ],
             chart_title="Error of the final poll average for the right-wing candidate, by election (percentage points)",
             note="Polls up to 7 days before the vote, minus the official result, in valid votes. Negative = underestimated.",
@@ -397,13 +408,13 @@ SPEC = {
         ),
         "pt-BR": dict(
             title="Pesquisas eleitorais 2026: quem acerta, quem erra e para que lado",
-            tag="Retrato de 23 out 2026: mediana de {median}%, {p}% de chance pelo modelo para Flávio. A média das pesquisas subestimou a direita em {n} de {n} primeiros turnos.",
+            tag="Mediana de 23 out 2026: {median}% para Flávio. Lula venceu com {lula}%. A média das pesquisas subestimou a direita em {n} de {n} primeiros turnos.",
             chips="dados abertos com links de fonte  ·  só biblioteca padrão  ·  cadeia SHA-256 selada",
             cards=[
-                "segundo turno: mediana de Flávio nos votos válidos, pesquisa mais recente de cada um dos {npoll} institutos",
-                "chance de Flávio pelo modelo no cenário central; de {pmin}% a {pmax}% nos outros centros, sem ajuste de viés",
-                "primeiros turnos, de 2002 a 2022, em que a média das pesquisas finais subestimou a direita",
-                "erro típico (RMS) da média das pesquisas nos seis segundos turnos presidenciais, de 2002 a 2022",
+                "Flávio no segundo turno, mediana de {npoll} institutos em 23 out 2026; teve {flavio}%",
+                "chance que o modelo deu a Flávio em 23 out 2026; Lula venceu",
+                "primeiros turnos, 2002 a 2022, em que as pesquisas finais subestimaram a direita",
+                "erro típico (RMS) da média das pesquisas nos segundos turnos, 2002 a 2022",
             ],
             chart_title="Erro da média das pesquisas finais para o candidato de direita, por eleição (pontos percentuais)",
             note="Pesquisas até 7 dias antes do voto, menos o resultado oficial, em votos válidos. Negativo = subestimou.",
@@ -411,13 +422,13 @@ SPEC = {
         ),
         "es": dict(
             title="Encuestas electorales 2026: quién acierta, quién falla y hacia qué lado",
-            tag="23 oct 2026: mediana {median}%, {p}% de probabilidad según el modelo para Flávio. El promedio de encuestas subestimó a la derecha en {n} de {n} primeras vueltas.",
+            tag="Mediana del 23 oct 2026: {median}% para Flávio. Lula ganó con {lula}%. El promedio de encuestas subestimó a la derecha en {n} de {n} primeras vueltas.",
             chips="datos abiertos con enlaces de fuente  ·  solo biblioteca estándar  ·  cadena SHA-256 sellada",
             cards=[
-                "segunda vuelta: mediana de Flávio en votos válidos, encuesta más reciente de cada uno de los {npoll} institutos",
-                "probabilidad de Flávio según el modelo, escenario central; de {pmin}% a {pmax}% en otros centros, sin ajuste de sesgo",
-                "primeras vueltas, de 2002 a 2022, en que el promedio de encuestas finales subestimó a la derecha",
-                "error típico (RMS) del promedio de las encuestas en las seis segundas vueltas presidenciales, de 2002 a 2022",
+                "Flávio en segunda vuelta, mediana de {npoll} institutos el 23 oct 2026; obtuvo {flavio}%",
+                "probabilidad que el modelo dio a Flávio el 23 oct 2026; Lula ganó",
+                "primeras vueltas, 2002 a 2022, en que las encuestas subestimaron a la derecha",
+                "error típico (RMS) del promedio en las segundas vueltas, 2002 a 2022",
             ],
             chart_title="Error del promedio de las encuestas finales para el candidato de derecha, por elección (puntos porcentuales)",
             note="Encuestas hasta 7 días antes del voto, menos el resultado oficial, en votos válidos. Negativo = subestimó.",
@@ -425,13 +436,13 @@ SPEC = {
         ),
         "it": dict(
             title="Sondaggi elettorali 2026: chi ci azzecca, chi sbaglia e da che parte",
-            tag="Istantanea 23 ott 2026: mediana {median}%, probabilità {p}% (modello) per Flávio. La media dei sondaggi ha sottostimato la destra in {n} primi turni su {n}.",
+            tag="Sondaggi del 23 ott 2026: {median}% per Flávio, la mediana. Lula ha vinto con {lula}%. La media dei sondaggi ha sottostimato la destra in {n} primi turni su {n}.",
             chips="dati aperti con link alle fonti  ·  solo libreria standard  ·  catena SHA-256 sigillata",
             cards=[
-                "ballottaggio: mediana di Flávio nei voti validi, sondaggio più recente di ciascuno dei {npoll} istituti",
-                "probabilità di Flávio secondo il modello, scenario centrale; da {pmin}% a {pmax}% in altri centri, senza correzione di bias",
-                "primi turni, dal 2002 al 2022, in cui la media dei sondaggi finali ha sottostimato la destra",
-                "errore tipico (RMS) della media dei sondaggi nei sei ballottaggi presidenziali, dal 2002 al 2022",
+                "Flávio al ballottaggio, mediana di {npoll} istituti il 23 ott 2026; ha avuto {flavio}%",
+                "probabilità data dal modello a Flávio il 23 ott 2026; ha vinto Lula",
+                "primi turni, 2002-2022, in cui i sondaggi finali hanno sottostimato la destra",
+                "errore tipico (RMS) della media dei sondaggi nei ballottaggi, 2002-2022",
             ],
             chart_title="Errore della media dei sondaggi finali per il candidato di destra, per elezione (punti percentuali)",
             note="Sondaggi fino a 7 giorni prima del voto, meno il risultato ufficiale, in voti validi. Negativo = sottostimato.",
@@ -439,13 +450,13 @@ SPEC = {
         ),
         "he": dict(
             title="סקרי בחירות 2026: מי צודק, מי טועה ולאיזה כיוון",
-            tag="מ-23 באוק׳ 2026: חציון {median}%, סיכוי {p}% לפי המודל ל-Flávio. ממוצע הסקרים העריך בחסר את הימין ב-{n} מתוך {n} סיבובים ראשונים.",
+            tag="סקרי 23 באוק׳ 2026: {median}% ל-Flávio, החציון. Lula ניצח עם {lula}%. ממוצע הסקרים העריך בחסר את הימין ב-{n} מתוך {n} סיבובים ראשונים.",
             chips="נתונים פתוחים עם קישורי מקור  ·  ספרייה סטנדרטית בלבד  ·  שרשרת SHA-256 חתומה",
             cards=[
-                "הסיבוב השני: חציון Flávio בקולות הכשרים, הסקר העדכני ביותר של כל אחד מ-{npoll} המכונים",
-                "סיכוי של Flávio לפי המודל בתרחיש המרכזי; בין {pmin}% ל-{pmax}% במרכזים אחרים, ללא תיקון הטיה",
-                "סיבובים ראשונים, מ-2002 עד 2022, שבהם ממוצע הסקרים האחרונים העריך בחסר את הימין",
-                "שגיאה אופיינית (RMS) של ממוצע הסקרים בששת הסיבובים השניים לנשיאות, מ-2002 עד 2022",
+                "Flávio בסיבוב השני, חציון {npoll} מכונים ב-23 באוק׳ 2026; קיבל {flavio}%",
+                "הסיכוי שנתן המודל ל-Flávio ב-23 באוק׳ 2026; Lula ניצח",
+                "סיבובים ראשונים, 2002 עד 2022, שבהם הסקרים העריכו בחסר את הימין",
+                "שגיאה אופיינית (RMS) של ממוצע הסקרים בסיבובים השניים, 2002 עד 2022",
             ],
             chart_title="שגיאת ממוצע הסקרים האחרונים עבור מועמד הימין, לפי בחירות (נקודות אחוז)",
             note="סקרים עד 7 ימים לפני ההצבעה, פחות התוצאה הרשמית, בקולות כשרים. שלילי = הערכה בחסר.",

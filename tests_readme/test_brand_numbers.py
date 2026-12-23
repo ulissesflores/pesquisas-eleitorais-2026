@@ -106,6 +106,8 @@ def readme_values() -> dict[str, tuple[float, int]]:
     out = {
         "tests": (n_tests, 0),
         "median": (f["median"], 1),
+        "official_lula": (f["official_lula"], 2),
+        "median_error": (f["median_error"], 2),
         "median_all": (f["median_all_rounds"], 1),
         "lula": (100 - f["median"], 1),
         "p": (f["p_central"] * 100, 0),
@@ -228,7 +230,7 @@ class TestFatosDaArte(unittest.TestCase):
         self.assertEqual(f["years"], [2002, 2006, 2010, 2014, 2018, 2022])
         self.assertEqual(f["first_round_underestimated"], 6)
         self.assertTrue(all(e < 0 for e in f["first_round_error"]))
-        self.assertEqual((f["final_polls_2026"], f["final_polls_below_result"]), (12, 12))
+        self.assertEqual((f["comparable_polls"], f["comparable_polls_below_result"]), (11, 11))
 
     def test_toda_figura_existe_nos_cinco_idiomas_e_dois_temas(self) -> None:
         for lang in LANGS:
@@ -302,6 +304,10 @@ class TestReadmes(unittest.TestCase):
             n, a, e = _perfil((RAIZ / nome).read_text(encoding="utf-8"))
             self.assertEqual(dict(n_en - n), {}, f"{nome}: numbers missing")
             self.assertEqual(dict(n - n_en), {}, f"{nome}: numbers added")
+            # The project page is the same page in another language.
+            for alvos in (a_en, a):
+                for alvo in [x for x in alvos if "/repositorios/" in x]:
+                    alvos["project page"] += alvos.pop(alvo)
             self.assertEqual(dict(a_en - a), {}, f"{nome}: link targets missing")
             self.assertEqual(dict(a - a_en), {}, f"{nome}: link targets added")
             self.assertEqual(dict(e_en), dict(e), f"{nome}: structure differs")

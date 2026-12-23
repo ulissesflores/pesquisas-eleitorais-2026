@@ -2,10 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/banner-es-dark.svg">
-  <img alt="pesquisas-eleitorais-2026: 23 oct 2026: mediana 51,0%, 77% de probabilidad según el modelo para Flávio. El promedio de encuestas subestimó a la derecha en 6 de 6 primeras vueltas." src="assets/brand/banner-es-light.svg" width="100%">
+  <img alt="pesquisas-eleitorais-2026: Mediana del 23 oct 2026: 51,0% para Flávio. Lula ganó con 51,79%. El promedio de encuestas subestimó a la derecha en 6 de 6 primeras vueltas." src="assets/brand/banner-es-light.svg" width="100%">
 </picture>
 
-**El promedio de las encuestas finales subestimó a la derecha en la primera vuelta de las seis elecciones de 2002 a 2022; en la segunda vuelta de esos años el error típico fue de 1,25 puntos y el mayor, de 2,5, en 2002. La dirección del error varió entre elecciones. El 23 de octubre de 2026, dos días antes de la segunda vuelta, la mediana de las encuestas daba a Flávio Bolsonaro el 51,0% de los votos válidos, y el modelo, un 77% de probabilidad de ganar. Lula ganó con el 51,79%. De las siete predicciones registradas, una acertó, una acertó en parte y cinco fallaron.**
+**El 23 de octubre de 2026, dos días antes de la segunda vuelta presidencial, la mediana de las encuestas daba a Flávio Bolsonaro 51,0% de los votos válidos. Lula ganó con 51,79%. De las siete predicciones que este repositorio registró antes del voto, una acertó, una acertó en parte y cinco fallaron.**
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [Italiano](README.it.md) · [עברית](README.he.md)
 
@@ -20,14 +20,10 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** El 23 de octubre de 2026, dos días antes de la segunda vuelta, la mediana de la encuesta elegible más reciente
-> recogida de cada uno de los 17 institutos daba a Flávio Bolsonaro 51,0% de los votos válidos. Aplicando a
-> esa mediana el error histórico de los promedios de las encuestas finales en las seis segundas vueltas presidenciales de 2002
-> a 2022 (1,25 puntos porcentuales), el modelo le daba 77% de probabilidad de ganar con sus supuestos centrales (de
-> 55% a 79% entre los escenarios del modelo central sin ajuste de sesgo): favorito, con mucha incertidumbre. En la
-> primera vuelta, el promedio de las encuestas finales subestimó al candidato de derecha en las seis elecciones de 2002 a 2022; en la
-> segunda vuelta, el error histórico medio fue de −0,30 puntos porcentuales (error estándar 0,54, 4 de
-> 6 elecciones con signo negativo), sin evidencia concluyente de sesgo direccional.
+> **Hallazgo.** El promedio de las encuestas finales subestimó al candidato de derecha en la primera vuelta de las seis elecciones
+> presidenciales de 2002 a 2022. En las segundas vueltas de esos años, el error típico fue de **1,25** puntos y la dirección varió.
+> En la segunda vuelta de 2026, la mediana de 17 institutos quedó **2,79** puntos por encima del resultado de Flávio Bolsonaro, y el
+> modelo construido sobre ese historial le había dado **77%** de probabilidad de ganar.
 
 > [!WARNING]
 > **Una fotografía fechada, no la lectura de hoy.** La previsión original para la segunda vuelta de 2026 refleja las encuestas disponibles
@@ -37,7 +33,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/cards-es-dark.svg">
-  <img alt="51,0% segunda vuelta: mediana de Flávio en votos válidos, encuesta más reciente de cada uno de los 17 institutos; 77% probabilidad de Flávio según el modelo, escenario central; de 55% a 79% en otros centros, sin ajuste de sesgo; 6/6 primeras vueltas, de 2002 a 2022, en que el promedio de encuestas finales subestimó a la derecha; 1,25 pp error típico (RMS) del promedio de las encuestas en las seis segundas vueltas presidenciales, de 2002 a 2022" src="assets/brand/cards-es-light.svg" width="100%">
+  <img alt="51,0% Flávio en segunda vuelta, mediana de 17 institutos el 23 oct 2026; obtuvo 48,21%; 77% probabilidad que el modelo dio a Flávio el 23 oct 2026; Lula ganó; 6/6 primeras vueltas, 2002 a 2022, en que las encuestas subestimaron a la derecha; 1,25 pp error típico (RMS) del promedio en las segundas vueltas, 2002 a 2022" src="assets/brand/cards-es-light.svg" width="100%">
 </picture>
 
 Artículo, solo en portugués: <https://ulissesflores.com/artigos/pesquisas-eleitorais-2026>. Versión técnica, también en portugués:
@@ -102,7 +98,8 @@ La segunda vuelta, como instantánea del 23 de octubre de 2026 (antes del result
 | Pregunta | Respuesta |
 |---|---|
 | Centro de la segunda vuelta | 51,0% Flávio contra 49,0% Lula: mediana de la encuesta elegible más reciente recogida de cada uno de los 17 institutos (la mediana de las 38 rondas es 51,1%) |
-| Probabilidad de victoria de Flávio según el modelo | 77%: el error histórico de los promedios de las encuestas hechas en los siete días anteriores al voto (1,25 puntos) combinado con la incertidumbre de bootstrap de la mediana (1,26 puntos en total), t de Student con 6 grados de libertad, sin ajuste de sesgo; 69% solo con los 8 institutos que tienen 20 o más encuestas finales entre 2012 y 2022; 55% si la caída de principios de octubre hubiera continuado; de 92% a 62% para otras escalas de error (0,7 a 3,3 puntos) |
+| Probabilidad de victoria de Flávio según el modelo | 77%: el error histórico de los promedios de las encuestas hechas en los siete días anteriores al voto (1,25 puntos) combinado con la incertidumbre de bootstrap de la mediana (1,26 puntos en total), t de Student con 6 grados de libertad, sin ajuste de sesgo; 69% solo con los 8 institutos que tienen 20 o más encuestas finales entre 2012 y 2022; 55% si la caída de principios de octubre hubiera continuado; de 55% a 79% entre los escenarios del modelo central sin ajuste de sesgo; de 92% a 62% para otras escalas de error (0,7 a 3,3 puntos) |
+| ¿Hay sesgo de dirección en las segundas vueltas? | Sin evidencia concluyente: error medio de −0,30 puntos, de 2002 a 2022 (error estándar 0,54), con 4 de 6 elecciones negativas |
 | ¿Las encuestas finales de la primera vuelta de 2026 subestimaron a Flávio? | De las 12 encuestas finales, 11 permiten una comparación directa, y las 11 lo registraron por debajo de la cuota oficial de votos válidos: 10 por más de medio punto, Veritá por 0,03, dentro del redondeo. Palver publicó porcentajes sobre el total de votos, no sobre los votos válidos. Error medio de su porcentaje entre los dos principales candidatos, en las 12: −1,89 puntos (−2,17 sin Palver); de su porcentaje de votos válidos, en las 11: −3,89 puntos. Las mismas 11 erraron con Lula en ambos sentidos: 4 por debajo y 4 por encima por más de medio punto, 3 con una diferencia de hasta medio punto |
 | ¿La segunda vuelta repite el error de la primera? | No según los datos históricos: correlación −0,61 entre los dos errores (n = 6) |
 | ¿La precisión pasada predice la futura? | Poco: Spearman de 0,06 a 0,38 en el error relativo del margen |
@@ -173,6 +170,8 @@ conservan las licencias de origen, véase el [`NOTICE`](NOTICE).
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
 [![Sitio web](https://img.shields.io/badge/web-ulissesflores.com-informational.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-informational.svg)](http://lattes.cnpq.br/6905246706890561)
+
+[Página del proyecto](https://ulissesflores.com/es/repositorios/pesquisas-eleitorais-2026)
 
 ## Cómo citar
 
